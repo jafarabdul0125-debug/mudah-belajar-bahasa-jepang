@@ -1,0 +1,2456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard Kanji & Buku Bunpou Sou Matome JLPT N5 - N3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #09090b;
+            color: #f4f4f5;
+        }
+
+        .font-jp {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+
+        .perspective {
+            perspective: 1100px;
+        }
+
+        .preserve-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        @keyframes pulseWave {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .is-speaking {
+            animation: pulseWave 0.65s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between p-3 sm:p-6 md:p-8 bg-zinc-950 text-zinc-100">
+
+    <!-- START / MENU SCREEN (2 PILIHAN: KANJI & BUKU BUNPOU SOU MATOME) -->
+    <section id="startMenuScreen" class="w-full max-w-md my-auto flex flex-col items-center justify-center py-6">
+        <div class="w-full bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col gap-5">
+            <div class="text-center">
+                <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 font-jp font-bold text-xl">
+                    日
+                </div>
+                <h1 class="text-xl sm:text-2xl font-bold text-white">JLPT N5 – N3</h1>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-1">Pilih materi belajar untuk memulai</p>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <!-- Pilihan 1: Kanji (Flashcard & Soal) -->
+                <button type="button" id="startKanjiBtn" class="w-full text-left bg-zinc-950 hover:bg-indigo-950/40 border border-zinc-800 hover:border-indigo-500/70 rounded-2xl p-4 transition group">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <span class="w-11 h-11 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-300 font-jp font-bold text-xl flex items-center justify-center shrink-0">
+                                漢
+                            </span>
+                            <div>
+                                <h2 class="text-base sm:text-lg font-bold text-white group-hover:text-indigo-300 transition">1. Kanji (Flashcard)</h2>
+                                <p class="text-xs text-zinc-400">Kartu Hafalan Kanji N5 – N3 & Mode Soal</p>
+                            </div>
+                        </div>
+                        <span class="text-zinc-500 group-hover:text-indigo-400 font-bold text-lg transition">→</span>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-zinc-800/80 text-xs text-zinc-400 flex items-center justify-between">
+                        <span>Contoh: <strong class="font-jp text-zinc-200">登山</strong> (とざん)</span>
+                        <span class="text-indigo-400">Mendaki gunung</span>
+                    </div>
+                </button>
+
+                <!-- Pilihan 2: Bunpou (Buku Nihongo Sou Matome) -->
+                <button type="button" id="startBunpouBtn" class="w-full text-left bg-zinc-950 hover:bg-emerald-950/30 border border-zinc-800 hover:border-emerald-500/70 rounded-2xl p-4 transition group">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <span class="w-11 h-11 rounded-xl bg-emerald-600/20 border border-emerald-500/30 text-emerald-300 font-jp font-bold text-xl flex items-center justify-center shrink-0">
+                                総
+                            </span>
+                            <div>
+                                <h2 class="text-base sm:text-lg font-bold text-white group-hover:text-emerald-300 transition">2. Buku Bunpou (Sou Matome)</h2>
+                                <p class="text-xs text-zinc-400">Referensi 日本語総まとめ 文法 N5 – N3</p>
+                            </div>
+                        </div>
+                        <span class="text-zinc-500 group-hover:text-emerald-400 font-bold text-lg transition">→</span>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-zinc-800/80 text-xs text-zinc-400 flex flex-col gap-0.5">
+                        <div class="flex items-center justify-between">
+                            <span>Pola: <strong class="font-jp text-zinc-200">～おかげで / ～せいで</strong></span>
+                            <span class="text-emerald-400">Berkat / Gara-gara</span>
+                        </div>
+                        <p class="font-jp text-[11px] text-zinc-500 truncate">日本語総まとめ 文法（第1週〜第6週）</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Header & Toolbar -->
+    <header id="appHeader" class="hidden w-full max-w-2xl flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <button type="button" id="backToMenuBtn" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 transition" title="Kembali ke Menu Awal">
+                    ☰ Menu
+                </button>
+                <div>
+                    <h1 id="headerCategoryTitle" class="text-lg sm:text-xl font-bold text-white">Materi Kanji</h1>
+                    <p id="headerCategorySubtitle" class="text-[11px] text-zinc-400">Ketuk kartu untuk balik & dengar suara</p>
+                </div>
+            </div>
+
+            <!-- Mode Switcher & Auto-Audio Toggle -->
+            <div class="flex items-center gap-2">
+                <button type="button" id="toggleAutoAudioBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-950/80 border border-emerald-700/70 text-emerald-300 transition">
+                    🔊 Suara Otomatis: ON
+                </button>
+                <div id="kanjiModeTabs" class="flex bg-zinc-900 border border-zinc-800 p-1 rounded-xl">
+                    <button type="button" id="tabFlashcard" class="px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">
+                        Kartu
+                    </button>
+                    <button type="button" id="tabQuiz" class="px-3 py-1 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center gap-1">
+                        <span>Soal</span>
+                        <span id="quizBadgeCount" class="px-1.5 py-0.2 text-[11px] bg-emerald-950 text-emerald-400 rounded-full font-bold">0</span>
+                    </button>
+                </div>
+                <button type="button" id="bookAddBunpouBtn" class="hidden px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+                    + Tambah Pola
+                </button>
+            </div>
+        </div>
+
+        <!-- Simple Filter & Search -->
+        <div class="bg-zinc-900 p-2.5 rounded-xl border border-zinc-800 flex flex-col gap-2">
+            <div id="filterGrid" class="grid grid-cols-3 gap-2">
+                <select id="levelFilter" aria-label="Level JLPT" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-100 rounded-lg px-2 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="ALL">Semua Level</option>
+                    <option value="N5">Level N5</option>
+                    <option value="N4">Level N4</option>
+                    <option value="N3">Level N3</option>
+                </select>
+
+                <select id="chapterFilter" aria-label="Bab / Minggu" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-100 rounded-lg px-2 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="ALL">Semua Bab / Minggu</option>
+                </select>
+
+                <div id="statusFilterWrapper">
+                    <select id="statusFilter" aria-label="Filter Status" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-100 rounded-lg px-2 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="ALL">Semua Status</option>
+                        <option value="UNMARKED">Belum Ditandai</option>
+                        <option value="HAFALAN">✓ Hafalan</option>
+                        <option value="SELANJUTNYA">→ Selanjutnya</option>
+                        <option value="SUSAH">! Susah</option>
+                    </select>
+                </div>
+
+                <div id="quizSourceWrapper" class="hidden">
+                    <select id="quizSourceFilter" aria-label="Sumber Soal" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-100 rounded-lg px-2 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="HAFALAN">✓ Hafalan</option>
+                        <option value="SELANJUTNYA">→ Selanjutnya</option>
+                        <option value="SUSAH">! Susah</option>
+                        <option value="MARKED_ALL">Semua Ditandai</option>
+                        <option value="ALL">Semua Kartu</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="searchBarWrapper" class="relative">
+                <input type="text" id="searchInput" placeholder="Cari kanji, hiragana, atau arti..." class="w-full bg-zinc-950 border border-zinc-700 text-zinc-100 placeholder-zinc-500 rounded-lg pl-8 pr-8 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <svg class="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                <button type="button" id="clearSearchBtn" class="hidden absolute right-2 top-1 text-zinc-400 hover:text-zinc-200 text-xs font-bold px-1.5 py-0.5">✕</button>
+            </div>
+        </div>
+
+        <!-- Compact Progress & Tools (Kanji Mode) -->
+        <div id="flashcardMeta" class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400 px-1">
+                <span id="counterText" class="font-semibold text-zinc-300">0 / 0</span>
+                <div class="flex items-center gap-2.5">
+                    <span id="statHafalan" class="text-emerald-400">0 Hafal</span>
+                    <span id="statSelanjutnya" class="text-blue-400">0 Lanjut</span>
+                    <span id="statSusah" class="text-rose-400">0 Susah</span>
+                    <span id="statBelum" class="hidden">0 Belum</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button type="button" id="shuffleBtn" class="text-indigo-400 hover:underline font-medium">Acak</button>
+                    <button type="button" id="openAddModalBtn" class="text-emerald-400 hover:underline font-medium">+ Tambah</button>
+                    <button type="button" id="downloadHtmlBtn" class="text-zinc-300 hover:underline font-medium">Offline</button>
+                </div>
+            </div>
+            <div class="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                <div id="progressBar" class="bg-indigo-500 h-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="statusBanner" class="text-[11px] text-zinc-500 px-1">Tersimpan otomatis.</span>
+        </div>
+    </header>
+
+    <!-- MAIN VIEW 1: FLASHCARD (KANJI) -->
+    <main id="flashcardView" class="hidden w-full max-w-2xl my-3 flex-1 flex flex-col items-center justify-center">
+        <div id="cardBox" class="w-full h-72 sm:h-80 perspective cursor-pointer select-none">
+            <div id="cardInner" class="relative w-full h-full preserve-3d">
+
+                <!-- Front Side -->
+                <div class="absolute inset-0 backface-hidden bg-zinc-900 rounded-2xl border border-zinc-800 shadow-xl p-5 sm:p-7 flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span id="frontBadge" class="px-2.5 py-1 bg-indigo-950 text-indigo-300 border border-indigo-800/60 text-xs font-bold rounded-md">N5 • Bab 1</span>
+                            <span id="frontEditedTag" class="hidden px-2 py-0.5 bg-amber-950/80 text-amber-300 border border-amber-700/60 text-[11px] font-semibold rounded-md">Diedit</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span id="frontStatusTag" class="hidden px-2.5 py-1 text-xs font-bold rounded-md"></span>
+                            <button type="button" id="frontEditBtn" class="p-1.5 rounded-lg bg-zinc-800 hover:bg-indigo-900/70 text-zinc-400 hover:text-indigo-300 transition" title="Edit kartu ini (E)">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center justify-center text-center my-auto">
+                        <p class="text-xs font-semibold text-zinc-400 mb-1"><span id="frontSubLabel">Kanji:</span> <span id="frontRootKanji" class="font-jp text-zinc-200 text-base font-bold">-</span></p>
+                        <h2 id="frontWord" class="font-jp text-3xl sm:text-5xl font-bold text-white tracking-wide px-2">-</h2>
+                        <p class="text-xs text-zinc-500 mt-3">Ketuk kartu untuk balik & dengar suara</p>
+                    </div>
+
+                    <div class="h-2"></div>
+                </div>
+
+                <!-- Back Side -->
+                <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-900 border border-indigo-900/70 text-white rounded-2xl shadow-xl p-5 sm:p-7 flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span id="backBadge" class="px-2.5 py-1 bg-indigo-950 text-indigo-300 border border-indigo-800/60 text-xs font-bold rounded-md">N5 • Bab 1</span>
+                            <span id="backEditedTag" class="hidden px-2 py-0.5 bg-amber-950/80 text-amber-300 border border-amber-700/60 text-[11px] font-semibold rounded-md">Diedit</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span id="backStatusTag" class="hidden px-2.5 py-1 text-xs font-bold rounded-md"></span>
+                            <button type="button" id="backEditBtn" class="p-1.5 rounded-lg bg-slate-800 hover:bg-indigo-900 text-slate-300 hover:text-white transition" title="Edit kartu ini (E)">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center justify-center text-center my-auto">
+                        <p id="backReading" class="font-jp text-lg sm:text-2xl font-medium text-amber-300 mb-1">-</p>
+                        <h3 id="backWord" class="font-jp text-2xl sm:text-3xl font-bold text-white mb-2">-</h3>
+                        <div class="w-16 h-0.5 bg-slate-700 mb-2"></div>
+                        <p id="backMeaning" class="text-base sm:text-xl font-semibold text-zinc-100">-</p>
+                        <p id="backEnglish" class="text-xs sm:text-sm font-medium text-sky-300 mt-0.5 italic">-</p>
+                        <p id="backExample" class="hidden font-jp text-xs sm:text-sm text-emerald-300 bg-slate-950/70 border border-slate-800 rounded-lg px-3 py-1.5 mt-2 max-w-full">-</p>
+                    </div>
+
+                    <!-- Split Audio Buttons (Back) -->
+                    <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+                        <button type="button" id="backAudioJpBtn" class="py-2 px-3 bg-rose-500/20 hover:bg-rose-500/30 active:bg-rose-500/40 border border-rose-400/30 text-rose-200 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0 icon-jp" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                            <span>🇯🇵 Jepang</span>
+                        </button>
+                        <button type="button" id="backAudioEnBtn" class="py-2 px-3 bg-sky-500/20 hover:bg-sky-500/30 active:bg-sky-500/40 border border-sky-400/30 text-sky-200 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0 icon-en" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                            <span>🇺🇸 Inggris</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Empty State (Kanji) -->
+        <div id="emptyState" class="hidden w-full h-72 bg-zinc-900 rounded-2xl border border-zinc-800 p-6 flex flex-col items-center justify-center text-center gap-3">
+            <p class="text-base font-bold text-zinc-200">Kartu Tidak Ditemukan</p>
+            <p class="text-xs text-zinc-400">Ubah filter di atas atau tambah kartu baru.</p>
+            <button type="button" id="emptyAddBtn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl transition">
+                + Tambah Kartu
+            </button>
+        </div>
+    </main>
+
+    <!-- MAIN VIEW 2: BUKU BUNPOU SOU MATOME (1 POLA PER HALAMAN / SLIDE) -->
+    <main id="bunpouBookView" class="hidden w-full max-w-2xl my-3 flex-1 flex flex-col justify-between gap-3">
+        <!-- Info Bar Buku & Indikator Halaman -->
+        <div class="bg-emerald-950/30 border border-emerald-800/50 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 font-bold">Buku Sou Matome</span>
+                <span id="bunpouPageCounter" class="text-zinc-200 font-semibold">Halaman 1 dari 28</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-zinc-400 hidden sm:inline">Geser kartu ke kiri/kanan</span>
+                <button type="button" id="bookOfflineBtn" class="text-zinc-300 hover:underline font-medium">Simpan Buku Offline</button>
+            </div>
+        </div>
+
+        <!-- Area Halaman Buku (1 Slide per Bunpou, Bisa Di-Swipe) -->
+        <div id="bunpouBookStage" class="flex-1 flex flex-col select-none">
+            <!-- Halaman Tunggal Dirender di Sini -->
+        </div>
+
+        <!-- Navigasi Halaman Buku (Geser / Next / Prev) -->
+        <div class="flex flex-col gap-2 pt-1">
+            <div class="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                <div id="bunpouProgressBar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="bunpouPrevBtn" class="py-3 px-4 bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 active:bg-zinc-700 text-zinc-200 font-semibold rounded-xl transition flex items-center justify-center gap-2 text-xs sm:text-sm">
+                    <span>← Halaman Sebelumnya</span>
+                </button>
+                <button type="button" id="bunpouNextBtn" class="py-3 px-4 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-semibold rounded-xl transition flex items-center justify-center gap-2 text-xs sm:text-sm">
+                    <span>Halaman Berikutnya →</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- MAIN VIEW 3: TYPING QUIZ -->
+    <main id="quizView" class="hidden w-full max-w-2xl my-3 flex-1 flex flex-col justify-center">
+        <div class="bg-zinc-900 p-3.5 rounded-2xl border border-zinc-800 shadow-sm mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <label for="quizTypeSelect" class="text-xs font-bold text-zinc-400 uppercase">Mode Jawaban:</label>
+                <select id="quizTypeSelect" class="bg-zinc-950 border border-zinc-700 text-zinc-100 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="BOTH">Cara Baca (Hiragana) & Arti (ID / EN)</option>
+                    <option value="READING">Hanya Cara Baca (Hiragana)</option>
+                    <option value="MEANING">Hanya Arti (Indonesia / English)</option>
+                </select>
+            </div>
+            <div class="flex items-center gap-3 text-xs sm:text-sm">
+                <span class="font-semibold text-zinc-300">Skor: <span id="quizScoreText" class="text-indigo-400 font-bold">0</span> / <span id="quizAnsweredText">0</span></span>
+                <button type="button" id="restartQuizBtn" class="px-3 py-1.5 bg-indigo-950 hover:bg-indigo-900 text-indigo-300 border border-indigo-800/60 rounded-lg text-xs font-semibold transition">
+                    Acak / Ulangi
+                </button>
+            </div>
+        </div>
+
+        <!-- Active Quiz Box -->
+        <div id="quizCardBox" class="bg-zinc-900 rounded-2xl border border-zinc-800 shadow-xl p-5 sm:p-8 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+                <span id="quizBadge" class="px-2.5 py-1 bg-indigo-950 text-indigo-300 border border-indigo-800/60 text-xs font-bold rounded-md">N5 • Bab 1</span>
+                <span id="quizCounter" class="text-xs font-semibold text-zinc-400">Soal 1 dari 10</span>
+            </div>
+
+            <div class="text-center py-2">
+                <p class="text-xs font-semibold text-zinc-400 mb-1"><span id="quizSubLabel">Kanji Utama:</span> <span id="quizRootKanji" class="font-jp text-zinc-200 text-base font-bold">山</span></p>
+                <h2 id="quizWord" class="font-jp text-3xl sm:text-5xl font-bold text-white tracking-wide">登山</h2>
+            </div>
+
+            <!-- Quiz Split Audio -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="quizAudioJpBtn" class="py-2 px-3 bg-rose-950/60 hover:bg-rose-900/60 border border-rose-800/60 text-rose-300 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                    <svg class="w-4 h-4 shrink-0 icon-jp" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                    <span>🇯🇵 Audio Jepang</span>
+                </button>
+                <button type="button" id="quizAudioEnBtn" class="py-2 px-3 bg-sky-950/60 hover:bg-sky-900/60 border border-sky-800/60 text-sky-300 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                    <svg class="w-4 h-4 shrink-0 icon-en" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                    <span>🇺🇸 Audio Inggris</span>
+                </button>
+            </div>
+
+            <form id="quizForm" class="flex flex-col gap-3">
+                <div id="readingGroup">
+                    <label id="readingInputLabel" for="inputReading" class="block text-xs font-bold text-zinc-400 uppercase mb-1">Ketik Cara Baca (Hiragana) / Sambungan:</label>
+                    <input type="text" id="inputReading" autocomplete="off" placeholder="Contoh: とざん" class="font-jp w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-lg">
+                </div>
+
+                <div id="meaningGroup">
+                    <label for="inputMeaning" class="block text-xs font-bold text-zinc-400 uppercase mb-1">Ketik Arti (Indonesia atau English):</label>
+                    <input type="text" id="inputMeaning" autocomplete="off" placeholder="Contoh: mendaki gunung / mountain climbing" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base">
+                </div>
+
+                <div id="quizFeedback" class="hidden p-3.5 rounded-xl text-sm"></div>
+
+                <div class="flex gap-2 mt-1">
+                    <button type="submit" id="submitAnswerBtn" class="flex-1 py-3 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl shadow-xs transition">
+                        Periksa Jawaban (Enter)
+                    </button>
+                    <button type="button" id="nextQuizBtn" class="hidden flex-1 py-3 px-4 bg-zinc-700 hover:bg-zinc-600 text-white font-semibold rounded-xl shadow-xs transition">
+                        Soal Berikutnya →
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Quiz Empty State -->
+        <div id="quizEmptyBox" class="hidden bg-zinc-900 rounded-2xl border border-zinc-800 p-8 text-center flex flex-col items-center justify-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-amber-950 text-amber-400 border border-amber-800/60 flex items-center justify-center font-bold text-xl">!</div>
+            <h3 class="text-lg font-bold text-white">Belum Ada Kartu di Kategori Ini</h3>
+            <p class="text-sm text-zinc-400 max-w-md">Tandai kartu terlebih dahulu di mode Flashcard (<strong class="text-zinc-200">Tandai Hafalan</strong>, <strong class="text-zinc-200">Selanjutnya</strong>, atau <strong class="text-zinc-200">Susah Dihafal</strong>), atau ubah <strong class="text-zinc-200">Sumber Soal</strong> di atas.</p>
+            <button type="button" id="backToFlashcardBtn" class="mt-1 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-xl transition">
+                Kembali ke Flashcard
+            </button>
+        </div>
+
+        <!-- Quiz Summary State -->
+        <div id="quizSummaryBox" class="hidden bg-zinc-900 rounded-2xl border border-zinc-800 shadow-xl p-6 sm:p-8 text-center flex flex-col items-center justify-center gap-4">
+            <h3 class="text-2xl font-bold text-white">Mode Soal Selesai!</h3>
+            <p class="text-zinc-300">Skor Akhir: <span id="finalScoreText" class="text-2xl font-bold text-indigo-400">0 / 0</span></p>
+            <div id="wrongListBox" class="w-full max-w-lg text-left bg-rose-950/40 border border-rose-800/60 rounded-xl p-4 hidden">
+                <p class="text-xs font-bold text-rose-400 uppercase mb-2">Kosakata yang Masih Salah:</p>
+                <ul id="wrongListUl" class="text-sm text-zinc-200 space-y-1.5 max-h-44 overflow-y-auto"></ul>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3">
+                <button type="button" id="retryWrongBtn" class="hidden px-4 py-2.5 bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold rounded-xl transition">
+                    Ulangi Yang Salah Saja
+                </button>
+                <button type="button" id="retryAllBtn" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-xl transition">
+                    Ulangi Semua Soal
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Controls (Flashcard Mode) -->
+    <footer id="flashcardFooter" class="hidden w-full max-w-2xl flex flex-col gap-2">
+        <!-- 3 Status Category Buttons -->
+        <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="btnHafalan" class="py-2.5 px-2 bg-emerald-950/60 border-2 border-emerald-800/70 hover:bg-emerald-900/60 text-emerald-300 font-semibold rounded-xl transition flex items-center justify-center gap-1 text-xs sm:text-sm">
+                <span>✓ Hafalan</span>
+            </button>
+
+            <button type="button" id="btnSelanjutnya" class="py-2.5 px-2 bg-blue-950/60 border-2 border-blue-800/70 hover:bg-blue-900/60 text-blue-300 font-semibold rounded-xl transition flex items-center justify-center gap-1 text-xs sm:text-sm">
+                <span>→ Lanjut</span>
+            </button>
+
+            <button type="button" id="btnSusah" class="py-2.5 px-2 bg-rose-950/60 border-2 border-rose-800/70 hover:bg-rose-900/60 text-rose-300 font-semibold rounded-xl transition flex items-center justify-center gap-1 text-xs sm:text-sm">
+                <span>! Susah</span>
+            </button>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="prevBtn" class="py-3 px-4 bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 active:bg-zinc-700 text-zinc-200 font-semibold rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                <span>← Sebelumnya</span>
+            </button>
+
+            <button type="button" id="nextBtn" class="py-3 px-4 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-semibold rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                <span>Berikutnya →</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Modal Edit & Tambah Kartu / Pola Bunpou -->
+    <div id="editorModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-zinc-900 w-full max-w-lg rounded-2xl shadow-2xl border border-zinc-800 overflow-hidden">
+            <div class="px-6 py-4 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between">
+                <h3 id="modalTitle" class="text-lg font-bold text-white">Edit Kartu</h3>
+                <button type="button" id="closeModalBtn" class="text-zinc-400 hover:text-white font-bold text-lg px-2">✕</button>
+            </div>
+
+            <form id="editorForm" class="p-6 flex flex-col gap-3.5 max-h-[80vh] overflow-y-auto">
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div>
+                        <label for="editCategory" class="block text-xs font-bold text-zinc-400 uppercase mb-1">Kategori</label>
+                        <select id="editCategory" required class="w-full bg-zinc-950 border border-zinc-700 text-white rounded-xl px-2.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="KANJI">Kanji</option>
+                            <option value="BUNPOU">Buku Bunpou</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="editLevel" class="block text-xs font-bold text-zinc-400 uppercase mb-1">Level JLPT</label>
+                        <select id="editLevel" required class="w-full bg-zinc-950 border border-zinc-700 text-white rounded-xl px-2.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="N5">N5</option>
+                            <option value="N4">N4</option>
+                            <option value="N3">N3</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="editBab" class="block text-xs font-bold text-zinc-400 uppercase mb-1">Bab / Minggu</label>
+                        <input type="text" id="editBab" required placeholder="第1週 1日目" class="font-jp w-full bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 rounded-xl px-2.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="editKanji" class="block text-xs font-bold text-zinc-400 uppercase mb-1">Kanji / Rumus Sambungan</label>
+                        <input type="text" id="editKanji" required placeholder="Contoh: 山 atau Vた + ばかり" class="font-jp w-full bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 rounded-xl px-3 py-2 text-base font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label for="editWord" class="block text-xs font-bold text-zinc-400 uppercase mb-1">Kosakata / Pola Sou Matome</label>
+                        <input type="text" id="editWord" required placeholder="Contoh: 登山 atau ～ばかり" class="font-jp w-full bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 rounded-xl px-3 py-2 text-base font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="editReading" class="block text-xs font-bold text-zinc-400 uppercase mb-1">Cara Baca / Makna Singkat Pola</label>
+                    <input type="text" id="editReading" required placeholder="Contoh: とざん atau Baru saja melakukan..." class="font-jp w-full bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 rounded-xl px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <div>
+                    <label for="editMeaning" class="block text-xs font-bold text-zinc-400 uppercase mb-1">Arti / Penjelasan Lengkap (Indonesia)</label>
+                    <textarea id="editMeaning" rows="2" required placeholder="Jelaskan makna, nuansa, dan cara pemakaian dalam Sou Matome..." class="w-full bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                </div>
+
+                <div>
+                    <label for="editEnglish" class="block text-xs font-bold text-zinc-400 uppercase mb-1">Arti / Penjelasan Bahasa Inggris (English)</label>
+                    <input type="text" id="editEnglish" placeholder="Contoh: Mountain climbing / Just finished doing..." class="w-full bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <div>
+                    <label for="editExample" class="block text-xs font-bold text-zinc-400 uppercase mb-1">Contoh Kalimat (Pisahkan baris baru untuk banyak contoh)</label>
+                    <textarea id="editExample" rows="3" placeholder="Contoh 1: ここに名前を書いてください。(Tolong tulis nama di sini.)&#10;Contoh 2: ちょっと待ってください。(Tolong tunggu sebentar.)" class="font-jp w-full bg-zinc-950 border border-zinc-700 text-white placeholder-zinc-500 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-zinc-800 mt-1">
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="resetDefaultCardBtn" class="hidden px-3 py-2 bg-amber-950/70 hover:bg-amber-900/70 text-amber-300 border border-amber-800/60 rounded-xl text-xs font-semibold transition">
+                            Reset Bawaan
+                        </button>
+                        <button type="button" id="deleteCardBtn" class="hidden px-3 py-2 bg-rose-950/70 hover:bg-rose-900/70 text-rose-300 border border-rose-800/60 rounded-xl text-xs font-semibold transition">
+                            Hapus
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" id="cancelModalBtn" class="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 rounded-xl text-sm font-semibold transition">
+                            Batal
+                        </button>
+                        <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-semibold shadow-xs transition">
+                            Simpan
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // 1. SAFE STORAGE & INDEXEDDB AUTO-SAVE HELPER
+        // =====================================================================
+        const MASTER_STORAGE_KEY = 'kanji_jlpt_n5_n3_master_v4_soumatome';
+        const memoryStore = {};
+        const safeStorage = {
+            get(key) {
+                try {
+                    const val = window.localStorage.getItem(key);
+                    return val !== null ? val : (memoryStore[key] || null);
+                } catch (e) {
+                    return memoryStore[key] || null;
+                }
+            },
+            set(key, val) {
+                memoryStore[key] = val;
+                try {
+                    window.localStorage.setItem(key, val);
+                } catch (e) {}
+                writeToIndexedDB(key, val);
+            }
+        };
+
+        function openKanjiDB() {
+            return new Promise((resolve) => {
+                try {
+                    if (!window.indexedDB) return resolve(null);
+                    const req = window.indexedDB.open('KanjiJLPTStorageDB', 1);
+                    req.onupgradeneeded = (e) => {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains('backups')) {
+                            db.createObjectStore('backups');
+                        }
+                    };
+                    req.onsuccess = (e) => resolve(e.target.result);
+                    req.onerror = () => resolve(null);
+                } catch (e) {
+                    resolve(null);
+                }
+            });
+        }
+
+        async function writeToIndexedDB(key, value) {
+            try {
+                const db = await openKanjiDB();
+                if (!db) return;
+                const tx = db.transaction('backups', 'readwrite');
+                tx.objectStore('backups').put(value, key);
+            } catch (e) {}
+        }
+
+        // =====================================================================
+        // 2. DATA KOSAKATA KANJI & BUKU BUNPOU NIHONGO SOU MATOME (N5 - N3)
+        // =====================================================================
+        const defaultKanjiData = [
+            // --- N5 BAB 1 ---
+            { id: "n5-1-1", level: "N5", bab: "Bab 1", kanji: "山", word: "山", reading: "やま", meaning: "Gunung", english: "Mountain" },
+            { id: "n5-1-2", level: "N5", bab: "Bab 1", kanji: "山", word: "ふじ山", reading: "ふじさん", meaning: "Gunung Fuji", english: "Mount Fuji" },
+            { id: "n5-1-3", level: "N5", bab: "Bab 1", kanji: "山", word: "登山", reading: "とざん", meaning: "Mendaki gunung", english: "Mountain climbing" },
+            { id: "n5-1-4", level: "N5", bab: "Bab 1", kanji: "川", word: "川", reading: "かわ", meaning: "Sungai", english: "River" },
+            { id: "n5-1-5", level: "N5", bab: "Bab 1", kanji: "川", word: "山川さん", reading: "やまかわさん", meaning: "Tuan Yamakawa", english: "Mr./Ms. Yamakawa" },
+            { id: "n5-1-6", level: "N5", bab: "Bab 1", kanji: "田", word: "田んぼ", reading: "たんぼ", meaning: "Sawah", english: "Rice field" },
+            { id: "n5-1-7", level: "N5", bab: "Bab 1", kanji: "田", word: "水田", reading: "すいでん", meaning: "Sawah berair", english: "Paddy field" },
+            { id: "n5-1-8", level: "N5", bab: "Bab 1", kanji: "日", word: "日曜日", reading: "にちようび", meaning: "Hari Minggu", english: "Sunday" },
+            { id: "n5-1-9", level: "N5", bab: "Bab 1", kanji: "日", word: "日本", reading: "にほん", meaning: "Jepang", english: "Japan" },
+            { id: "n5-1-10", level: "N5", bab: "Bab 1", kanji: "日", word: "休日", reading: "きゅうじつ", meaning: "Hari libur", english: "Holiday" },
+            { id: "n5-1-11", level: "N5", bab: "Bab 1", kanji: "月", word: "月曜日", reading: "げつようび", meaning: "Hari Senin", english: "Monday" },
+            { id: "n5-1-12", level: "N5", bab: "Bab 1", kanji: "月", word: "今月", reading: "こんげつ", meaning: "Bulan ini", english: "This month" },
+            { id: "n5-1-13", level: "N5", bab: "Bab 1", kanji: "火", word: "火曜日", reading: "かようび", meaning: "Hari Selasa", english: "Tuesday" },
+            { id: "n5-1-14", level: "N5", bab: "Bab 1", kanji: "火", word: "火山", reading: "かざん", meaning: "Gunung berapi", english: "Volcano" },
+            { id: "n5-1-15", level: "N5", bab: "Bab 1", kanji: "火", word: "火事", reading: "かじ", meaning: "Kebakaran", english: "Fire" },
+            { id: "n5-1-16", level: "N5", bab: "Bab 1", kanji: "水", word: "水曜日", reading: "すいようび", meaning: "Hari Rabu", english: "Wednesday" },
+            { id: "n5-1-17", level: "N5", bab: "Bab 1", kanji: "水", word: "水道", reading: "すいどう", meaning: "Saluran air / keran", english: "Water supply" },
+            { id: "n5-1-18", level: "N5", bab: "Bab 1", kanji: "木", word: "木曜日", reading: "もくようび", meaning: "Hari Kamis", english: "Thursday" },
+            { id: "n5-1-19", level: "N5", bab: "Bab 1", kanji: "金", word: "お金", reading: "おかね", meaning: "Uang", english: "Money" },
+            { id: "n5-1-20", level: "N5", bab: "Bab 1", kanji: "金", word: "金曜日", reading: "きんようび", meaning: "Hari Jumat", english: "Friday" },
+            { id: "n5-1-21", level: "N5", bab: "Bab 1", kanji: "土", word: "土曜日", reading: "どようび", meaning: "Hari Sabtu", english: "Saturday" },
+            { id: "n5-1-22", level: "N5", bab: "Bab 1", kanji: "土", word: "土地", reading: "とち", meaning: "Tanah / lahan", english: "Land" },
+
+            // --- N5 BAB 2 ---
+            { id: "n5-2-1", level: "N5", bab: "Bab 2", kanji: "一", word: "一月", reading: "いちがつ", meaning: "Bulan Januari", english: "January" },
+            { id: "n5-2-2", level: "N5", bab: "Bab 2", kanji: "一", word: "一日", reading: "ついたち", meaning: "Tanggal 1", english: "First day of month" },
+            { id: "n5-2-3", level: "N5", bab: "Bab 2", kanji: "二", word: "二人", reading: "ふたり", meaning: "Dua orang", english: "Two people" },
+            { id: "n5-2-4", level: "N5", bab: "Bab 2", kanji: "三", word: "三角", reading: "さんかく", meaning: "Segitiga", english: "Triangle" },
+            { id: "n5-2-5", level: "N5", bab: "Bab 2", kanji: "四", word: "四月", reading: "しがつ", meaning: "Bulan April", english: "April" },
+            { id: "n5-2-6", level: "N5", bab: "Bab 2", kanji: "五", word: "五日", reading: "いつか", meaning: "Tanggal 5", english: "Fifth day of month" },
+            { id: "n5-2-7", level: "N5", bab: "Bab 2", kanji: "六", word: "六本木", reading: "ろっぽんぎ", meaning: "Kota Roppongi", english: "Roppongi" },
+            { id: "n5-2-8", level: "N5", bab: "Bab 2", kanji: "七", word: "七月", reading: "しちがつ", meaning: "Bulan Juli", english: "July" },
+            { id: "n5-2-9", level: "N5", bab: "Bab 2", kanji: "八", word: "八百屋", reading: "やおや", meaning: "Toko sayuran", english: "Greengrocer" },
+            { id: "n5-2-10", level: "N5", bab: "Bab 2", kanji: "九", word: "九州", reading: "きゅうしゅう", meaning: "Pulau Kyushu", english: "Kyushu" },
+            { id: "n5-2-11", level: "N5", bab: "Bab 2", kanji: "十", word: "十分な", reading: "じゅうぶんな", meaning: "Cukup", english: "Enough / sufficient" },
+
+            // --- N5 BAB 3 ---
+            { id: "n5-3-1", level: "N5", bab: "Bab 3", kanji: "百", word: "三百", reading: "さんびゃく", meaning: "Tiga ratus", english: "Three hundred" },
+            { id: "n5-3-2", level: "N5", bab: "Bab 3", kanji: "百", word: "百科事典", reading: "ひゃっかじてん", meaning: "Ensiklopedia", english: "Encyclopedia" },
+            { id: "n5-3-3", level: "N5", bab: "Bab 3", kanji: "千", word: "三千", reading: "さんぜん", meaning: "Tiga ribu", english: "Three thousand" },
+            { id: "n5-3-4", level: "N5", bab: "Bab 3", kanji: "万", word: "万年筆", reading: "まんねんひつ", meaning: "Pulpen", english: "Fountain pen" },
+            { id: "n5-3-5", level: "N5", bab: "Bab 3", kanji: "円", word: "円高", reading: "えんだか", meaning: "Yen yang menguat", english: "Strong yen" },
+            { id: "n5-3-6", level: "N5", bab: "Bab 3", kanji: "年", word: "来年", reading: "らいねん", meaning: "Tahun depan", english: "Next year" },
+            { id: "n5-3-7", level: "N5", bab: "Bab 3", kanji: "年", word: "年金", reading: "ねんきん", meaning: "Uang pensiun", english: "Pension" },
+            { id: "n5-3-8", level: "N5", bab: "Bab 3", kanji: "上", word: "上がる", reading: "あがる", meaning: "Naik", english: "To rise / go up" },
+            { id: "n5-3-9", level: "N5", bab: "Bab 3", kanji: "上", word: "上着", reading: "うわぎ", meaning: "Jaket", english: "Jacket / coat" },
+            { id: "n5-3-10", level: "N5", bab: "Bab 3", kanji: "下", word: "下がる", reading: "さがる", meaning: "Menurun", english: "To go down / fall" },
+            { id: "n5-3-11", level: "N5", bab: "Bab 3", kanji: "下", word: "地下鉄", reading: "ちかてつ", meaning: "Kereta bawah tanah", english: "Subway" },
+            { id: "n5-3-12", level: "N5", bab: "Bab 3", kanji: "中", word: "一日中", reading: "いちにちじゅう", meaning: "Seharian penuh", english: "All day long" },
+            { id: "n5-3-13", level: "N5", bab: "Bab 3", kanji: "半", word: "半分", reading: "はんぶん", meaning: "Setengah bagian", english: "Half" },
+            { id: "n5-3-14", level: "N5", bab: "Bab 3", kanji: "分", word: "分かる", reading: "わかる", meaning: "Mengerti", english: "To understand" },
+
+            // --- N5 BAB 4 ---
+            { id: "n5-4-1", level: "N5", bab: "Bab 4", kanji: "人", word: "一人", reading: "ひとり", meaning: "Satu orang", english: "One person / alone" },
+            { id: "n5-4-2", level: "N5", bab: "Bab 4", kanji: "子", word: "子ども", reading: "こども", meaning: "Anak", english: "Child" },
+            { id: "n5-4-3", level: "N5", bab: "Bab 4", kanji: "女", word: "女性", reading: "じょせい", meaning: "Perempuan / wanita", english: "Female / woman" },
+            { id: "n5-4-4", level: "N5", bab: "Bab 4", kanji: "男", word: "男性", reading: "だんせい", meaning: "Laki-laki / pria", english: "Male / man" },
+            { id: "n5-4-5", level: "N5", bab: "Bab 4", kanji: "目", word: "目的", reading: "もくてき", meaning: "Tujuan", english: "Purpose / goal" },
+            { id: "n5-4-6", level: "N5", bab: "Bab 4", kanji: "口", word: "入口", reading: "いりぐち", meaning: "Pintu masuk", english: "Entrance" },
+            { id: "n5-4-7", level: "N5", bab: "Bab 4", kanji: "口", word: "人口", reading: "じんこう", meaning: "Populasi", english: "Population" },
+            { id: "n5-4-8", level: "N5", bab: "Bab 4", kanji: "耳", word: "耳鼻科", reading: "じびか", meaning: "THT", english: "ENT clinic" },
+            { id: "n5-4-9", level: "N5", bab: "Bab 4", kanji: "手", word: "上手", reading: "じょうず", meaning: "Pandai / mahir", english: "Skillful" },
+            { id: "n5-4-10", level: "N5", bab: "Bab 4", kanji: "手", word: "下手", reading: "へた", meaning: "Tidak pandai", english: "Unskillful" },
+            { id: "n5-4-11", level: "N5", bab: "Bab 4", kanji: "足", word: "足りる", reading: "たりる", meaning: "Cukup", english: "To be enough" },
+            { id: "n5-4-12", level: "N5", bab: "Bab 4", kanji: "力", word: "体力", reading: "たいりょく", meaning: "Kekuatan fisik", english: "Physical strength" },
+
+            // --- N5 BAB 5 ---
+            { id: "n5-5-1", level: "N5", bab: "Bab 5", kanji: "父", word: "お父さん", reading: "おとうさん", meaning: "Ayah", english: "Father" },
+            { id: "n5-5-2", level: "N5", bab: "Bab 5", kanji: "母", word: "お母さん", reading: "おかあさん", meaning: "Ibu", english: "Mother" },
+            { id: "n5-5-3", level: "N5", bab: "Bab 5", kanji: "先", word: "先輩", reading: "せんぱい", meaning: "Senior", english: "Senior" },
+            { id: "n5-5-4", level: "N5", bab: "Bab 5", kanji: "生", word: "先生", reading: "せんせい", meaning: "Guru", english: "Teacher" },
+            { id: "n5-5-5", level: "N5", bab: "Bab 5", kanji: "学", word: "留学する", reading: "りゅうがくする", meaning: "Belajar ke luar negeri", english: "Study abroad" },
+            { id: "n5-5-6", level: "N5", bab: "Bab 5", kanji: "校", word: "学校", reading: "がっこう", meaning: "Sekolah", english: "School" },
+            { id: "n5-5-7", level: "N5", bab: "Bab 5", kanji: "友", word: "友達", reading: "ともだち", meaning: "Teman", english: "Friend" },
+            { id: "n5-5-8", level: "N5", bab: "Bab 5", kanji: "本", word: "本屋", reading: "ほんや", meaning: "Toko buku", english: "Bookstore" },
+            { id: "n5-5-9", level: "N5", bab: "Bab 5", kanji: "毎", word: "毎日", reading: "まいにち", meaning: "Setiap hari", english: "Every day" },
+            { id: "n5-5-10", level: "N5", bab: "Bab 5", kanji: "何", word: "何時", reading: "なんじ", meaning: "Jam berapa", english: "What time" },
+
+            // --- N5 BAB 6 ---
+            { id: "n5-6-1", level: "N5", bab: "Bab 6", kanji: "前", word: "前半", reading: "ぜんはん", meaning: "Paruh pertama", english: "First half" },
+            { id: "n5-6-2", level: "N5", bab: "Bab 6", kanji: "後", word: "後ろ", reading: "うしろ", meaning: "Belakang", english: "Behind / back" },
+            { id: "n5-6-3", level: "N5", bab: "Bab 6", kanji: "外", word: "外国", reading: "がいこく", meaning: "Luar negeri", english: "Foreign country" },
+            { id: "n5-6-4", level: "N5", bab: "Bab 6", kanji: "左", word: "左側", reading: "ひだりがわ", meaning: "Sebelah kiri", english: "Left side" },
+            { id: "n5-6-5", level: "N5", bab: "Bab 6", kanji: "右", word: "右側", reading: "みぎがわ", meaning: "Sebelah kanan", english: "Right side" },
+            { id: "n5-6-6", level: "N5", bab: "Bab 6", kanji: "東", word: "東京", reading: "とうきょう", meaning: "Tokyo", english: "Tokyo" },
+            { id: "n5-6-7", level: "N5", bab: "Bab 6", kanji: "西", word: "西洋", reading: "せいよう", meaning: "Dunia Barat", english: "The West" },
+            { id: "n5-6-8", level: "N5", bab: "Bab 6", kanji: "南", word: "東南アジア", reading: "とうなんアジア", meaning: "Asia Tenggara", english: "Southeast Asia" },
+            { id: "n5-6-9", level: "N5", bab: "Bab 6", kanji: "北", word: "北海道", reading: "ほっかいどう", meaning: "Hokkaido", english: "Hokkaido" },
+            { id: "n5-6-10", level: "N5", bab: "Bab 6", kanji: "名", word: "有名", reading: "ゆうめい", meaning: "Terkenal", english: "Famous" },
+
+            // --- N5 BAB 7 ---
+            { id: "n5-7-1", level: "N5", bab: "Bab 7", kanji: "牛", word: "牛肉", reading: "ぎゅうにく", meaning: "Daging sapi", english: "Beef" },
+            { id: "n5-7-2", level: "N5", bab: "Bab 7", kanji: "牛", word: "牛乳", reading: "ぎゅうにゅう", meaning: "Susu sapi", english: "Cow's milk" },
+            { id: "n5-7-3", level: "N5", bab: "Bab 7", kanji: "馬", word: "乗馬", reading: "じょうば", meaning: "Berkuda", english: "Horseback riding" },
+            { id: "n5-7-4", level: "N5", bab: "Bab 7", kanji: "魚", word: "金魚", reading: "きんぎょ", meaning: "Ikan mas", english: "Goldfish" },
+            { id: "n5-7-5", level: "N5", bab: "Bab 7", kanji: "貝", word: "貝がら", reading: "かいがら", meaning: "Cangkang kerang", english: "Seashell" },
+            { id: "n5-7-6", level: "N5", bab: "Bab 7", kanji: "雨", word: "大雨", reading: "おおあめ", meaning: "Hujan deras", english: "Heavy rain" },
+            { id: "n5-7-7", level: "N5", bab: "Bab 7", kanji: "天", word: "天気", reading: "てんき", meaning: "Cuaca", english: "Weather" },
+            { id: "n5-7-8", level: "N5", bab: "Bab 7", kanji: "気", word: "気をつける", reading: "きをつける", meaning: "Berhati-hati", english: "Be careful" },
+            { id: "n5-7-9", level: "N5", bab: "Bab 7", kanji: "車", word: "電車", reading: "でんしゃ", meaning: "Kereta listrik", english: "Train" },
+            { id: "n5-7-10", level: "N5", bab: "Bab 7", kanji: "門", word: "専門", reading: "せんもん", meaning: "Jurusan / keahlian", english: "Major / specialty" },
+            { id: "n5-7-11", level: "N5", bab: "Bab 7", kanji: "午", word: "午前", reading: "ごぜん", meaning: "Pagi (AM)", english: "Morning (AM)" },
+            { id: "n5-7-12", level: "N5", bab: "Bab 7", kanji: "午", word: "午後", reading: "ごご", meaning: "Siang/sore (PM)", english: "Afternoon (PM)" },
+
+            // --- N5 BAB 8 ---
+            { id: "n5-8-1", level: "N5", bab: "Bab 8", kanji: "大", word: "大人", reading: "おとな", meaning: "Orang dewasa", english: "Adult" },
+            { id: "n5-8-2", level: "N5", bab: "Bab 8", kanji: "小", word: "小さい", reading: "ちいさい", meaning: "Kecil", english: "Small" },
+            { id: "n5-8-3", level: "N5", bab: "Bab 8", kanji: "高", word: "高い", reading: "たかい", meaning: "Tinggi / mahal", english: "High / expensive" },
+            { id: "n5-8-4", level: "N5", bab: "Bab 8", kanji: "安", word: "安全", reading: "あんぜん", meaning: "Aman", english: "Safe" },
+            { id: "n5-8-5", level: "N5", bab: "Bab 8", kanji: "新", word: "新聞", reading: "しんぶん", meaning: "Koran", english: "Newspaper" },
+            { id: "n5-8-6", level: "N5", bab: "Bab 8", kanji: "古", word: "古い", reading: "ふるい", meaning: "Lama / kuno", english: "Old" },
+            { id: "n5-8-7", level: "N5", bab: "Bab 8", kanji: "長", word: "社長", reading: "しゃちょう", meaning: "Direktur perusahaan", english: "Company president" },
+            { id: "n5-8-8", level: "N5", bab: "Bab 8", kanji: "多", word: "多い", reading: "おおい", meaning: "Banyak", english: "Many" },
+            { id: "n5-8-9", level: "N5", bab: "Bab 8", kanji: "少", word: "少し", reading: "すこし", meaning: "Sedikit", english: "A little" },
+            { id: "n5-8-10", level: "N5", bab: "Bab 8", kanji: "早", word: "早い", reading: "はやい", meaning: "Cepat / awal", english: "Early / fast" },
+
+            // --- N5 BAB 9 ---
+            { id: "n5-9-1", level: "N5", bab: "Bab 9", kanji: "行", word: "銀行", reading: "ぎんこう", meaning: "Bank", english: "Bank" },
+            { id: "n5-9-2", level: "N5", bab: "Bab 9", kanji: "来", word: "将来", reading: "しょうらい", meaning: "Masa depan", english: "Future" },
+            { id: "n5-9-3", level: "N5", bab: "Bab 9", kanji: "食", word: "食堂", reading: "しょくどう", meaning: "Kantin", english: "Cafeteria / dining hall" },
+            { id: "n5-9-4", level: "N5", bab: "Bab 9", kanji: "見", word: "意見", reading: "いけん", meaning: "Pendapat", english: "Opinion" },
+            { id: "n5-9-5", level: "N5", bab: "Bab 9", kanji: "入", word: "入学する", reading: "にゅうがくする", meaning: "Masuk sekolah", english: "Enter school" },
+            { id: "n5-9-6", level: "N5", bab: "Bab 9", kanji: "出", word: "出口", reading: "でぐち", meaning: "Pintu keluar", english: "Exit" },
+            { id: "n5-9-7", level: "N5", bab: "Bab 9", kanji: "立", word: "立つ", reading: "たつ", meaning: "Berdiri", english: "To stand" },
+            { id: "n5-9-8", level: "N5", bab: "Bab 9", kanji: "書", word: "辞書", reading: "じしょ", meaning: "Kamus", english: "Dictionary" },
+            { id: "n5-9-9", level: "N5", bab: "Bab 9", kanji: "言", word: "言語", reading: "げんご", meaning: "Bahasa", english: "Language" },
+            { id: "n5-9-10", level: "N5", bab: "Bab 9", kanji: "飲", word: "飲み物", reading: "のみもの", meaning: "Minuman", english: "Beverage / drink" },
+
+            // --- N5 BAB 10 ---
+            { id: "n5-10-1", level: "N5", bab: "Bab 10", kanji: "話", word: "電話", reading: "でんわ", meaning: "Telepon", english: "Telephone" },
+            { id: "n5-10-2", level: "N5", bab: "Bab 10", kanji: "読", word: "読書", reading: "どくしょ", meaning: "Membaca buku", english: "Reading books" },
+            { id: "n5-10-3", level: "N5", bab: "Bab 10", kanji: "語", word: "外国語", reading: "がいこくご", meaning: "Bahasa asing", english: "Foreign language" },
+            { id: "n5-10-4", level: "N5", bab: "Bab 10", kanji: "間", word: "間に合う", reading: "まにあう", meaning: "Tepat waktu", english: "Be on time" },
+            { id: "n5-10-5", level: "N5", bab: "Bab 10", kanji: "聞", word: "聞こえる", reading: "きこえる", meaning: "Terdengar", english: "Be audible" },
+            { id: "n5-10-6", level: "N5", bab: "Bab 10", kanji: "買", word: "買い物する", reading: "かいものする", meaning: "Berbelanja", english: "Go shopping" },
+            { id: "n5-10-7", level: "N5", bab: "Bab 10", kanji: "休", word: "夏休み", reading: "なつやすみ", meaning: "Libur musim panas", english: "Summer vacation" },
+            { id: "n5-10-8", level: "N5", bab: "Bab 10", kanji: "時", word: "時計", reading: "とけい", meaning: "Jam", english: "Clock / watch" },
+            { id: "n5-10-9", level: "N5", bab: "Bab 10", kanji: "週", word: "一週間", reading: "いっしゅうかん", meaning: "Satu minggu", english: "One week" },
+            { id: "n5-10-10", level: "N5", bab: "Bab 10", kanji: "道", word: "書道", reading: "しょどう", meaning: "Kaligrafi", english: "Calligraphy" },
+
+            // --- N5 BAB 11 ---
+            { id: "n5-11-1", level: "N5", bab: "Bab 11", kanji: "今", word: "今日", reading: "きょう", meaning: "Hari ini", english: "Today" },
+            { id: "n5-11-2", level: "N5", bab: "Bab 11", kanji: "会", word: "会議", reading: "かいぎ", meaning: "Rapat", english: "Meeting" },
+            { id: "n5-11-3", level: "N5", bab: "Bab 11", kanji: "社", word: "会社", reading: "かいしゃ", meaning: "Perusahaan", english: "Company" },
+            { id: "n5-11-4", level: "N5", bab: "Bab 11", kanji: "店", word: "店員", reading: "てんいん", meaning: "Pegawai toko", english: "Shop clerk" },
+            { id: "n5-11-5", level: "N5", bab: "Bab 11", kanji: "駅", word: "駅前", reading: "えきまえ", meaning: "Depan stasiun", english: "In front of station" },
+            { id: "n5-11-6", level: "N5", bab: "Bab 11", kanji: "花", word: "花火", reading: "はなび", meaning: "Kembang api", english: "Fireworks" },
+            { id: "n5-11-7", level: "N5", bab: "Bab 11", kanji: "国", word: "国際会議", reading: "こくさいかいぎ", meaning: "Konferensi internasional", english: "International conference" },
+            { id: "n5-11-8", level: "N5", bab: "Bab 11", kanji: "白", word: "真っ白", reading: "まっしろ", meaning: "Putih bersih", english: "Pure white" },
+            { id: "n5-11-9", level: "N5", bab: "Bab 11", kanji: "空", word: "空港", reading: "くうこう", meaning: "Bandara", english: "Airport" },
+            { id: "n5-11-10", level: "N5", bab: "Bab 11", kanji: "電", word: "電気", reading: "でんき", meaning: "Listrik / lampu", english: "Electricity" },
+
+            // --- N4 BAB 1 - 20 ---
+            { id: "n4-1-1", level: "N4", bab: "Bab 1", kanji: "住", word: "住所", reading: "じゅうしょ", meaning: "Alamat", english: "Address" },
+            { id: "n4-1-2", level: "N4", bab: "Bab 1", kanji: "所", word: "台所", reading: "だいどころ", meaning: "Dapur", english: "Kitchen" },
+            { id: "n4-1-3", level: "N4", bab: "Bab 1", kanji: "都", word: "首都", reading: "しゅと", meaning: "Ibu kota", english: "Capital city" },
+            { id: "n4-1-4", level: "N4", bab: "Bab 1", kanji: "市", word: "市場", reading: "いちば", meaning: "Pasar", english: "Market" },
+            { id: "n4-2-1", level: "N4", bab: "Bab 2", kanji: "明", word: "説明", reading: "せつめい", meaning: "Penjelasan", english: "Explanation" },
+            { id: "n4-2-2", level: "N4", bab: "Bab 2", kanji: "暗", word: "暗い", reading: "くらい", meaning: "Gelap", english: "Dark" },
+            { id: "n4-2-3", level: "N4", bab: "Bab 2", kanji: "遠", word: "遠足", reading: "えんそく", meaning: "Tamasya", english: "Excursion / field trip" },
+            { id: "n4-2-4", level: "N4", bab: "Bab 2", kanji: "近", word: "近所", reading: "きんじょ", meaning: "Lingkungan tetangga", english: "Neighborhood" },
+            { id: "n4-2-5", level: "N4", bab: "Bab 2", kanji: "強", word: "勉強する", reading: "べんきょうする", meaning: "Belajar", english: "To study" },
+            { id: "n4-2-6", level: "N4", bab: "Bab 2", kanji: "重", word: "体重", reading: "たいじゅう", meaning: "Berat badan", english: "Body weight" },
+            { id: "n4-3-1", level: "N4", bab: "Bab 3", kanji: "特", word: "特急", reading: "とっきゅう", meaning: "Kereta ekspres", english: "Limited express train" },
+            { id: "n4-3-2", level: "N4", bab: "Bab 3", kanji: "別", word: "区別する", reading: "くべつする", meaning: "Membedakan", english: "To distinguish" },
+            { id: "n4-3-3", level: "N4", bab: "Bab 3", kanji: "利", word: "便利", reading: "べんり", meaning: "Praktis", english: "Convenient" },
+            { id: "n4-3-4", level: "N4", bab: "Bab 3", kanji: "不", word: "不安", reading: "ふあん", meaning: "Cemas / khawatir", english: "Anxiety / uneasy" },
+            { id: "n4-3-5", level: "N4", bab: "Bab 3", kanji: "切", word: "親切", reading: "しんせつ", meaning: "Ramah / baik hati", english: "Kind" },
+            { id: "n4-4-1", level: "N4", bab: "Bab 4", kanji: "低", word: "低い", reading: "ひくい", meaning: "Rendah", english: "Low" },
+            { id: "n4-4-2", level: "N4", bab: "Bab 4", kanji: "広", word: "広場", reading: "ひろば", meaning: "Alun-alun / lapangan", english: "Plaza / square" },
+            { id: "n4-4-3", level: "N4", bab: "Bab 4", kanji: "正", word: "正月", reading: "しょうがつ", meaning: "Tahun baru", english: "New Year" },
+            { id: "n4-4-4", level: "N4", bab: "Bab 4", kanji: "変", word: "大変", reading: "たいへん", meaning: "Sulit / berat / gawat", english: "Tough / serious" },
+            { id: "n4-5-1", level: "N4", bab: "Bab 5", kanji: "映", word: "映画館", reading: "えいがかん", meaning: "Bioskop", english: "Movie theater" },
+            { id: "n4-5-2", level: "N4", bab: "Bab 5", kanji: "画", word: "計画", reading: "けいかく", meaning: "Rencana", english: "Plan" },
+            { id: "n4-5-3", level: "N4", bab: "Bab 5", kanji: "楽", word: "音楽", reading: "おんがく", meaning: "Musik", english: "Music" },
+            { id: "n4-5-4", level: "N4", bab: "Bab 5", kanji: "写", word: "写真", reading: "しゃしん", meaning: "Foto", english: "Photograph" },
+            { id: "n4-5-5", level: "N4", bab: "Bab 5", kanji: "旅", word: "旅行する", reading: "りょこうする", meaning: "Berwisata", english: "To travel" },
+            { id: "n4-6-1", level: "N4", bab: "Bab 6", kanji: "仕", word: "仕事", reading: "しごと", meaning: "Pekerjaan", english: "Work / job" },
+            { id: "n4-6-2", level: "N4", bab: "Bab 6", kanji: "医", word: "医者", reading: "いしゃ", meaning: "Dokter", english: "Doctor" },
+            { id: "n4-6-3", level: "N4", bab: "Bab 6", kanji: "働", word: "働く", reading: "はたらく", meaning: "Bekerja", english: "To work" },
+            { id: "n4-6-4", level: "N4", bab: "Bab 6", kanji: "業", word: "授業", reading: "じゅぎょう", meaning: "Pelajaran / kelas", english: "Class / lesson" },
+            { id: "n4-7-1", level: "N4", bab: "Bab 7", kanji: "森", word: "森林", reading: "しんりん", meaning: "Hutan belantara", english: "Forest" },
+            { id: "n4-7-2", level: "N4", bab: "Bab 7", kanji: "地", word: "地図", reading: "ちず", meaning: "Peta", english: "Map" },
+            { id: "n4-7-3", level: "N4", bab: "Bab 7", kanji: "海", word: "海外", reading: "かいがい", meaning: "Luar negeri", english: "Overseas" },
+            { id: "n4-7-4", level: "N4", bab: "Bab 7", kanji: "風", word: "台風", reading: "たいふう", meaning: "Angin topan", english: "Typhoon" },
+            { id: "n4-8-1", level: "N4", bab: "Bab 8", kanji: "季", word: "季節", reading: "きせつ", meaning: "Musim", english: "Season" },
+            { id: "n4-8-2", level: "N4", bab: "Bab 8", kanji: "春", word: "春", reading: "はる", meaning: "Musim semi", english: "Spring" },
+            { id: "n4-8-3", level: "N4", bab: "Bab 8", kanji: "夏", word: "夏休み", reading: "なつやすみ", meaning: "Libur musim panas", english: "Summer break" },
+            { id: "n4-8-4", level: "N4", bab: "Bab 8", kanji: "秋", word: "秋", reading: "あき", meaning: "Musim gugur", english: "Autumn" },
+            { id: "n4-8-5", level: "N4", bab: "Bab 8", kanji: "冬", word: "冬", reading: "ふゆ", meaning: "Musim dingin", english: "Winter" },
+            { id: "n4-9-1", level: "N4", bab: "Bab 9", kanji: "体", word: "体", reading: "からだ", meaning: "Tubuh / badan", english: "Body" },
+            { id: "n4-9-2", level: "N4", bab: "Bab 9", kanji: "頭", word: "頭痛", reading: "ずつう", meaning: "Sakit kepala", english: "Headache" },
+            { id: "n4-9-3", level: "N4", bab: "Bab 9", kanji: "心", word: "安心する", reading: "あんしんする", meaning: "Merasa lega", english: "Feel relieved" },
+            { id: "n4-9-4", level: "N4", bab: "Bab 9", kanji: "病", word: "病院", reading: "びょういん", meaning: "Rumah sakit", english: "Hospital" },
+            { id: "n4-9-5", level: "N4", bab: "Bab 9", kanji: "薬", word: "薬", reading: "くすり", meaning: "Obat", english: "Medicine" },
+            { id: "n4-10-1", level: "N4", bab: "Bab 10", kanji: "朝", word: "朝食", reading: "ちょうしょく", meaning: "Sarapan", english: "Breakfast" },
+            { id: "n4-10-2", level: "N4", bab: "Bab 10", kanji: "昼", word: "昼休み", reading: "ひるやすみ", meaning: "Istirahat siang", english: "Lunch break" },
+            { id: "n4-10-3", level: "N4", bab: "Bab 10", kanji: "夜", word: "今夜", reading: "こんや", meaning: "Malam ini", english: "Tonight" },
+            { id: "n4-10-4", level: "N4", bab: "Bab 10", kanji: "曜", word: "水曜日", reading: "すいようび", meaning: "Hari Rabu", english: "Wednesday" },
+            { id: "n4-11-1", level: "N4", bab: "Bab 11", kanji: "止", word: "中止する", reading: "ちゅうしする", meaning: "Membatalkan / menghentikan", english: "To cancel" },
+            { id: "n4-11-2", level: "N4", bab: "Bab 11", kanji: "歩", word: "散歩する", reading: "さんぽする", meaning: "Jalan-jalan santai", english: "Take a walk" },
+            { id: "n4-11-3", level: "N4", bab: "Bab 11", kanji: "起", word: "起きる", reading: "おきる", meaning: "Bangun tidur", english: "Wake up" },
+            { id: "n4-11-4", level: "N4", bab: "Bab 11", kanji: "借", word: "借りる", reading: "かりる", meaning: "Meminjam", english: "To borrow" },
+            { id: "n4-11-5", level: "N4", bab: "Bab 11", kanji: "貸", word: "貸す", reading: "かす", meaning: "Meminjamkan", english: "To lend" },
+            { id: "n4-12-1", level: "N4", bab: "Bab 12", kanji: "家", word: "家族", reading: "かぞく", meaning: "Keluarga", english: "Family" },
+            { id: "n4-12-2", level: "N4", bab: "Bab 12", kanji: "自", word: "自分", reading: "じぶん", meaning: "Diri sendiri", english: "Oneself" },
+            { id: "n4-12-3", level: "N4", bab: "Bab 12", kanji: "両", word: "両親", reading: "りょうしん", meaning: "Kedua orang tua", english: "Parents" },
+            { id: "n4-13-1", level: "N4", bab: "Bab 13", kanji: "活", word: "生活", reading: "せいかつ", meaning: "Kehidupan", english: "Daily life" },
+            { id: "n4-13-2", level: "N4", bab: "Bab 13", kanji: "色", word: "景色", reading: "けしき", meaning: "Pemandangan", english: "Scenery" },
+            { id: "n4-13-3", level: "N4", bab: "Bab 13", kanji: "服", word: "制服", reading: "せいふく", meaning: "Seragam", english: "Uniform" },
+            { id: "n4-14-1", level: "N4", bab: "Bab 14", kanji: "理", word: "料理", reading: "りょうり", meaning: "Masakan", english: "Cooking / cuisine" },
+            { id: "n4-14-2", level: "N4", bab: "Bab 14", kanji: "菜", word: "野菜", reading: "やさい", meaning: "Sayuran", english: "Vegetables" },
+            { id: "n4-14-3", level: "N4", bab: "Bab 14", kanji: "味", word: "趣味", reading: "しゅみ", meaning: "Hobi", english: "Hobby" },
+            { id: "n4-15-1", level: "N4", bab: "Bab 15", kanji: "使", word: "大使館", reading: "たいしかん", meaning: "Kedutaan besar", english: "Embassy" },
+            { id: "n4-15-2", level: "N4", bab: "Bab 15", kanji: "化", word: "文化", reading: "ぶんか", meaning: "Budaya", english: "Culture" },
+            { id: "n4-15-3", level: "N4", bab: "Bab 15", kanji: "送", word: "放送", reading: "ほうそう", meaning: "Siaran", english: "Broadcast" },
+            { id: "n4-16-1", level: "N4", bab: "Bab 16", kanji: "建", word: "建物", reading: "たてもの", meaning: "Bangunan", english: "Building" },
+            { id: "n4-16-2", level: "N4", bab: "Bab 16", kanji: "館", word: "図書館", reading: "としょかん", meaning: "Perpustakaan", english: "Library" },
+            { id: "n4-17-1", level: "N4", bab: "Bab 17", kanji: "交", word: "交通", reading: "こうつう", meaning: "Lalu lintas", english: "Traffic" },
+            { id: "n4-17-2", level: "N4", bab: "Bab 17", kanji: "運", word: "運転する", reading: "うんてんする", meaning: "Mengemudi", english: "To drive" },
+            { id: "n4-17-3", level: "N4", bab: "Bab 17", kanji: "転", word: "自転車", reading: "じてんしゃ", meaning: "Sepeda", english: "Bicycle" },
+            { id: "n4-18-1", level: "N4", bab: "Bab 18", kanji: "教", word: "教室", reading: "きょうしつ", meaning: "Ruang kelas", english: "Classroom" },
+            { id: "n4-18-2", level: "N4", bab: "Bab 18", kanji: "習", word: "練習", reading: "れんしゅう", meaning: "Latihan", english: "Practice" },
+            { id: "n4-18-3", level: "N4", bab: "Bab 18", kanji: "研", word: "研究する", reading: "けんきゅうする", meaning: "Meneliti", english: "To research" },
+            { id: "n4-19-1", level: "N4", bab: "Bab 19", kanji: "問", word: "問題", reading: "もんだい", meaning: "Soal / masalah", english: "Problem / question" },
+            { id: "n4-19-2", level: "N4", bab: "Bab 19", kanji: "試", word: "試験", reading: "しけん", meaning: "Ujian", english: "Exam" },
+            { id: "n4-19-3", level: "N4", bab: "Bab 19", kanji: "質", word: "質問する", reading: "しつもんする", meaning: "Bertanya", english: "Ask a question" },
+            { id: "n4-20-1", level: "N4", bab: "Bab 20", kanji: "開", word: "開ける", reading: "あける", meaning: "Membuka", english: "To open" },
+            { id: "n4-20-2", level: "N4", bab: "Bab 20", kanji: "閉", word: "閉める", reading: "しめる", meaning: "Menutup", english: "To close" },
+            { id: "n4-20-3", level: "N4", bab: "Bab 20", kanji: "集", word: "集める", reading: "あつめる", meaning: "Mengumpulkan", english: "To collect" },
+            { id: "n4-20-4", level: "N4", bab: "Bab 20", kanji: "思", word: "思い出す", reading: "おもいだす", meaning: "Teringat kembali", english: "To recall / remember" },
+
+            // --- N3 BAB 1 - 34 ---
+            { id: "n3-1-1", level: "N3", bab: "Bab 1", kanji: "駐", word: "駐車場", reading: "ちゅうしゃじょう", meaning: "Tempat parkir", english: "Parking lot" },
+            { id: "n3-1-2", level: "N3", bab: "Bab 1", kanji: "無", word: "無料", reading: "むりょう", meaning: "Gratis", english: "Free of charge" },
+            { id: "n3-1-3", level: "N3", bab: "Bab 1", kanji: "満", word: "満員", reading: "まんいん", meaning: "Penuh sesak", english: "Full capacity" },
+            { id: "n3-1-4", level: "N3", bab: "Bab 1", kanji: "禁", word: "禁止", reading: "きんし", meaning: "Larangan", english: "Prohibition" },
+            { id: "n3-1-5", level: "N3", bab: "Bab 1", kanji: "関", word: "関係", reading: "かんけい", meaning: "Hubungan / relasi", english: "Relationship" },
+            { id: "n3-1-6", level: "N3", bab: "Bab 1", kanji: "断", word: "断る", reading: "ことわる", meaning: "Menolak", english: "To refuse" },
+            { id: "n3-1-7", level: "N3", bab: "Bab 1", kanji: "横", word: "横断歩道", reading: "おうだんほどう", meaning: "Zebra cross / penyeberangan", english: "Crosswalk" },
+            { id: "n3-2-1", level: "N3", bab: "Bab 2", kanji: "信", word: "自信", reading: "じしん", meaning: "Percaya diri", english: "Self-confidence" },
+            { id: "n3-2-2", level: "N3", bab: "Bab 2", kanji: "確", word: "確認", reading: "かくにん", meaning: "Konfirmasi / memastikan", english: "Confirmation" },
+            { id: "n3-2-3", level: "N3", bab: "Bab 2", kanji: "非", word: "非常口", reading: "ひじょうぐち", meaning: "Pintu darurat", english: "Emergency exit" },
+            { id: "n3-2-4", level: "N3", bab: "Bab 2", kanji: "階", word: "階段", reading: "かいだん", meaning: "Tangga", english: "Stairs" },
+            { id: "n3-3-1", level: "N3", bab: "Bab 3", kanji: "危", word: "危険", reading: "きけん", meaning: "Bahaya", english: "Danger" },
+            { id: "n3-3-2", level: "N3", bab: "Bab 3", kanji: "捨", word: "捨てる", reading: "すてる", meaning: "Membuang", english: "To throw away" },
+            { id: "n3-3-3", level: "N3", bab: "Bab 3", kanji: "普", word: "普通", reading: "ふつう", meaning: "Biasa / normal", english: "Normal / ordinary" },
+            { id: "n3-4-1", level: "N3", bab: "Bab 4", kanji: "速", word: "速度", reading: "そくど", meaning: "Kecepatan", english: "Speed" },
+            { id: "n3-4-2", level: "N3", bab: "Bab 4", kanji: "指", word: "指定席", reading: "していせき", meaning: "Kursi reservasi", english: "Reserved seat" },
+            { id: "n3-4-3", level: "N3", bab: "Bab 4", kanji: "由", word: "自由", reading: "じゆう", meaning: "Bebas", english: "Freedom" },
+            { id: "n3-5-1", level: "N3", bab: "Bab 5", kanji: "現", word: "現金", reading: "げんきん", meaning: "Uang tunai", english: "Cash" },
+            { id: "n3-5-2", level: "N3", bab: "Bab 5", kanji: "優", word: "優しい", reading: "やさしい", meaning: "Baik hati / lembut", english: "Gentle / kind" },
+            { id: "n3-6-1", level: "N3", bab: "Bab 6", kanji: "未", word: "未来", reading: "みらい", meaning: "Masa depan", english: "Future" },
+            { id: "n3-6-2", level: "N3", bab: "Bab 6", kanji: "準", word: "準備", reading: "じゅんび", meaning: "Persiapan", english: "Preparation" },
+            { id: "n3-7-1", level: "N3", bab: "Bab 7", kanji: "予", word: "予定", reading: "よてい", meaning: "Jadwal / rencana", english: "Schedule / plan" },
+            { id: "n3-7-2", level: "N3", bab: "Bab 7", kanji: "約", word: "約束", reading: "やくそく", meaning: "Janji", english: "Promise" },
+            { id: "n3-8-1", level: "N3", bab: "Bab 8", kanji: "解", word: "理解", reading: "りかい", meaning: "Pemahaman", english: "Understanding" },
+            { id: "n3-8-2", level: "N3", bab: "Bab 8", kanji: "術", word: "技術", reading: "ぎじゅつ", meaning: "Teknologi / teknik", english: "Technology / skill" },
+            { id: "n3-9-1", level: "N3", bab: "Bab 9", kanji: "役", word: "役に立つ", reading: "やくにたつ", meaning: "Bermanfaat", english: "Useful" },
+            { id: "n3-10-1", level: "N3", bab: "Bab 10", kanji: "受", word: "受付", reading: "うけつけ", meaning: "Resepsionis", english: "Reception desk" },
+            { id: "n3-11-1", level: "N3", bab: "Bab 11", kanji: "伝", word: "手伝う", reading: "てつだう", meaning: "Membantu", english: "To help" },
+            { id: "n3-12-1", level: "N3", bab: "Bab 12", kanji: "冷", word: "冷蔵庫", reading: "れいぞうこ", meaning: "Kulkas", english: "Refrigerator" },
+            { id: "n3-13-1", level: "N3", bab: "Bab 13", kanji: "必", word: "必要", reading: "ひつよう", meaning: "Perlu / penting", english: "Necessary" },
+            { id: "n3-13-2", level: "N3", bab: "Bab 13", kanji: "機", word: "機会", reading: "きかい", meaning: "Kesempatan", english: "Opportunity" },
+            { id: "n3-14-1", level: "N3", bab: "Bab 14", kanji: "材", word: "材料", reading: "ざいりょう", meaning: "Bahan-bahan", english: "Ingredients / materials" },
+            { id: "n3-15-1", level: "N3", bab: "Bab 15", kanji: "留", word: "留学", reading: "りゅうがく", meaning: "Studi ke luar negeri", english: "Studying abroad" },
+            { id: "n3-16-1", level: "N3", bab: "Bab 16", kanji: "接", word: "面接", reading: "めんせつ", meaning: "Wawancara", english: "Interview" },
+            { id: "n3-17-1", level: "N3", bab: "Bab 17", kanji: "育", word: "教育", reading: "きょういく", meaning: "Pendidikan", english: "Education" },
+            { id: "n3-18-1", level: "N3", bab: "Bab 18", kanji: "砂", word: "砂糖", reading: "さとう", meaning: "Gula", english: "Sugar" },
+            { id: "n3-19-1", level: "N3", bab: "Bab 19", kanji: "残", word: "残業", reading: "ざんぎょう", meaning: "Lembur", english: "Overtime work" },
+            { id: "n3-20-1", level: "N3", bab: "Bab 20", kanji: "記", word: "記憶", reading: "きおく", meaning: "Ingatan / memori", english: "Memory" },
+            { id: "n3-21-1", level: "N3", bab: "Bab 21", kanji: "絡", word: "連絡", reading: "れんらく", meaning: "Menghubungi", english: "Contact" },
+            { id: "n3-22-1", level: "N3", bab: "Bab 22", kanji: "在", word: "現在", reading: "げんざい", meaning: "Saat ini", english: "Present time" },
+            { id: "n3-23-1", level: "N3", bab: "Bab 23", kanji: "失", word: "失敗", reading: "しっぱい", meaning: "Kegagalan", english: "Failure" },
+            { id: "n3-24-1", level: "N3", bab: "Bab 24", kanji: "感", word: "感謝", reading: "かんしゃ", meaning: "Rasa terima kasih", english: "Gratitude" },
+            { id: "n3-25-1", level: "N3", bab: "Bab 25", kanji: "選", word: "選ぶ", reading: "えらぶ", meaning: "Memilih", english: "To choose" },
+            { id: "n3-26-1", level: "N3", bab: "Bab 26", kanji: "結", word: "結婚", reading: "けっこん", meaning: "Menikah", english: "Marriage" },
+            { id: "n3-27-1", level: "N3", bab: "Bab 27", kanji: "眠", word: "睡眠", reading: "すいみん", meaning: "Tidur", english: "Sleep" },
+            { id: "n3-28-1", level: "N3", bab: "Bab 28", kanji: "震", word: "地震", reading: "じしん", meaning: "Gempa bumi", english: "Earthquake" },
+            { id: "n3-29-1", level: "N3", bab: "Bab 29", kanji: "職", word: "職場", reading: "しょくば", meaning: "Tempat kerja", english: "Workplace" },
+            { id: "n3-30-1", level: "N3", bab: "Bab 30", kanji: "勝", word: "優勝", reading: "ゆうしょう", meaning: "Juara / kemenangan", english: "Championship / victory" },
+            { id: "n3-31-1", level: "N3", bab: "Bab 31", kanji: "経", word: "経験", reading: "けいけん", meaning: "Pengalaman", english: "Experience" },
+            { id: "n3-32-1", level: "N3", bab: "Bab 32", kanji: "際", word: "国際法", reading: "こくさいほう", meaning: "Hukum internasional", english: "International law" },
+            { id: "n3-33-1", level: "N3", bab: "Bab 33", kanji: "実", word: "現実", reading: "げんじつ", meaning: "Kenyataan", english: "Reality" },
+            { id: "n3-34-1", level: "N3", bab: "Bab 34", kanji: "情", word: "情報", reading: "じょうほう", meaning: "Informasi", english: "Information" },
+
+            // =================================================================
+            // REFERENSI BUKU: NIHONGO SOU MATOME BUNPOU (日本語総まとめ 文法) N5 - N3
+            // =================================================================
+
+            // --- SOU MATOME N5 BUNPOU (第1週 〜 第6週) ---
+            {
+                id: "sm-n5-1", category: "BUNPOU", level: "N5", bab: "第1週 1日目 (Kalimat Nomina & Partikel Dasar)",
+                kanji: "N1 は N2 です / じゃありません  |  N1 の N2",
+                word: "～は～です・～の～",
+                reading: "Identitas, Pekerjaan & Kepemilikan (Sou Matome N5)",
+                meaning: "[Sou Matome N5 - Minggu 1 Hari 1] Pola paling dasar untuk memperkenalkan diri atau menjelaskan suatu benda. 'は' (dibaca wa) menandai topik kalimat, 'です' membuat kalimat sopan (negatif: じゃありません), dan 'の' menghubungkan dua kata benda untuk menyatakan kepemilikan atau keterangan.",
+                english: "Basic noun sentences: N1 is N2 (～は～です) and noun modification/possession (N1 の N2).",
+                example: "私はインドネシア人です。(Saya orang Indonesia.)\nミラーさんはIMCの社員です。(Sdr. Miller adalah karyawan perusahaan IMC.)\nこれは日本語の本です。(Ini adalah buku bahasa Jepang.)\nあの人は私のお父さんじゃありません。(Orang itu bukan ayah saya.)"
+            },
+            {
+                id: "sm-n5-2", category: "BUNPOU", level: "N5", bab: "第1週 3日目 (Kata Tunjuk Benda & Tempat)",
+                kanji: "これ・それ・あれ  |  このN・そのN・あのN  |  ここ・そこ・あそこ",
+                word: "これ/それ/あれ・ここ/そこ/あそこ",
+                reading: "Kata Tunjuk Ko-So-A-Do (Sou Matome N5)",
+                meaning: "[Sou Matome N5 - Minggu 1 Hari 3] 'これ / ここ' = dekat pembicara (ini/di sini); 'それ / そこ' = dekat lawan bicara (itu/di situ); 'あれ / あそこ' = jauh dari pembicara maupun lawan bicara (itu di sana). Jika langsung diikuti kata benda, wajib memakai 'この / その / あの + Kata Benda'.",
+                english: "Demonstratives: Kore/Koko (near speaker), Sore/Soko (near listener), Are/Asoko (far from both).",
+                example: "これは辞書です。それは何ですか。(Ini kamus. Itu apa?)\nこのかばんは私のです。(Tas ini adalah milik saya.)\nトイレはあそこです。(Toilet ada di sebelah sana.)\nあの人はだれですか。(Orang di sana itu siapa?)"
+            },
+            {
+                id: "sm-n5-3", category: "BUNPOU", level: "N5", bab: "第2週 1日目 (Keberadaan Benda & Makhluk)",
+                kanji: "[Tempat] に [N] が あります / います",
+                word: "～があります・～がいます",
+                reading: "Ada (Benda Mati vs Makhluk Hidup)",
+                meaning: "[Sou Matome N5 - Minggu 2 Hari 1] Menyatakan keberadaan benda atau makhluk hidup di suatu tempat (tempat ditandai partikel に, subjek ditandai が). Gunakan 'あります' untuk benda mati & tumbuhan, dan 'います' untuk manusia & hewan.",
+                english: "Expresses existence at a location: あります for inanimate objects/plants, います for people/animals.",
+                example: "机の上に本とペンがあります。(Di atas meja ada buku dan pulpen.)\n庭に大きな木があります。(Di halaman ada pohon besar.)\n教室に先生がいます。(Di ruang kelas ada guru.)\nいすの下に猫がいます。(Di bawah kursi ada kucing.)"
+            },
+            {
+                id: "sm-n5-4", category: "BUNPOU", level: "N5", bab: "第2週 4日目 (Partikel Tempat & Alat)",
+                kanji: "[Tempat] で [V]  |  [Alat/Bahasa] で [V]",
+                word: "～で（Lokasi Aksi & Sarana/Alat）",
+                reading: "Di (tempat beraktivitas) / Dengan (alat)",
+                meaning: "[Sou Matome N5 - Minggu 2 Hari 4] Partikel 'で' memiliki dua fungsi utama: (1) menunjukkan tempat terjadinya suatu kegiatan/aksi, dan (2) menunjukkan alat, kendaraan, atau bahasa yang digunakan untuk melakukan sesuatu.",
+                english: "Particle で marks the place where an action occurs, as well as the tool, transport, or language used.",
+                example: "毎日図書館で勉強します。(Setiap hari saya belajar di perpustakaan.)\n駅前のスーパーで野菜を買います。(Membeli sayuran di supermarket depan stasiun.)\nはしでごはんを食べます。(Makan nasi menggunakan sumpit.)\n日本語でレポートを書きます。(Menulis laporan dalam bahasa Jepang.)"
+            },
+            {
+                id: "sm-n5-5", category: "BUNPOU", level: "N5", bab: "第3週 2日目 (Konjugasi Kata Sifat-い & Kata Sifat-な)",
+                kanji: "Aい → Aくない / Aかった  |  Aな → Aじゃない / Aだった",
+                word: "Kata Sifat-い & Kata Sifat-な (Lampau & Negatif)",
+                reading: "Perubahan Bentuk Kata Sifat (Sou Matome N5)",
+                meaning: "[Sou Matome N5 - Minggu 3 Hari 2] Kata sifat-い: bentuk negatif ubah い → くない, bentuk lampau ubah い → かった, lampau negatif → くなかった (khusus いい berubah dari よい → よくない / よかった). Kata sifat-な: negatif + じゃありません, lampau + でした.",
+                english: "Adjective conjugation: i-adj (くない / かった) and na-adj (じゃありません / でした).",
+                example: "このラーメンはとてもおいしいです。(Ramen ini sangat enak.)\n昨日のテストは難しくなかったです。(Ujian kemarin tidak sulit.)\n先週の旅行はとても楽しかったです。(Wisata minggu lalu sangat menyenangkan.)\n昨日はひまじゃありませんでした。(Kemarin saya tidak senggang.)"
+            },
+            {
+                id: "sm-n5-6", category: "BUNPOU", level: "N5", bab: "第4週 1日目 (Bentuk-て: Permintaan, Izin & Larangan)",
+                kanji: "Vて + ください / もいいですか / はいけません",
+                word: "～てください・～てもいい・～てはいけない",
+                reading: "Tolong / Boleh / Tidak Boleh",
+                meaning: "[Sou Matome N5 - Minggu 4 Hari 1] Menggunakan kata kerja bentuk-て: '～てください' untuk meminta tolong dengan sopan, '～てもいいですか' untuk meminta izin, dan '～てはいけません' untuk menyatakan larangan.",
+                english: "Te-form patterns: ～てください (please do), ～てもいいですか (may I), ～てはいけません (must not).",
+                example: "ここに名前と住所を書いてください。(Tolong tulis nama dan alamat di sini.)\nすみません、ちょっと待ってください。(Permisi, tolong tunggu sebentar.)\nここで写真を撮ってもいいですか。(Bolehkah saya mengambil foto di sini?)\n美術館の中で写真を撮ってはいけません。(Tidak boleh memotret di dalam museum.)"
+            },
+            {
+                id: "sm-n5-7", category: "BUNPOU", level: "N5", bab: "第4週 3日目 (Aksi Berlangsung & Keadaan)",
+                kanji: "[Kata Kerja Bentuk-て] + います",
+                word: "～ています（Sedang / Status / Kebiasaan）",
+                reading: "Sedang melakukan / Status berlangsung",
+                meaning: "[Sou Matome N5 - Minggu 4 Hari 3] Menyatakan 3 makna utama: (1) kegiatan yang sedang berlangsung sekarang, (2) kondisi hasil perubahan yang masih berlanjut (menikah, tinggal, kenal), dan (3) pekerjaan atau kebiasaan rutin.",
+                english: "Expresses an ongoing action, a resultant state (married/living), or habitual occupation.",
+                example: "今、雨が降っています。(Sekarang sedang turun hujan.)\n田中さんは今、電話をかけています。(Sdr. Tanaka sekarang sedang menelepon.)\n姉は東京に住んでいます。(Kakak perempuan saya tinggal di Tokyo.)\n私はスーパーで働いています。(Saya bekerja di supermarket.)"
+            },
+            {
+                id: "sm-n5-8", category: "BUNPOU", level: "N5", bab: "第5週 2日目 (Bentuk-ない: Larangan Sopan & Kewajiban)",
+                kanji: "Vないでください  |  Vなければなりません",
+                word: "～ないでください・～なければなりません",
+                reading: "Tolong jangan... / Harus...",
+                meaning: "[Sou Matome N5 - Minggu 5 Hari 2] Menggunakan kata kerja bentuk-ない: '～ないでください' meminta lawan bicara agar tidak melakukan sesuatu; '～なければなりません' (ubah ない → なければなりません) menyatakan kewajiban.",
+                english: "Nai-form patterns: ～ないでください (please don't) and ～なければなりません (must / have to).",
+                example: "パスポートを忘れないでください。(Tolong jangan lupa membawa paspor.)\nここではたばこを吸わないでください。(Tolong jangan merokok di sini.)\n毎日薬を飲まなければなりません。(Setiap hari harus minum obat.)\n明日は朝早く起きなければなりません。(Besok pagi harus bangun cepat.)"
+            },
+            {
+                id: "sm-n5-9", category: "BUNPOU", level: "N5", bab: "第6週 1日目 (Pengalaman & Rangkaian Kegiatan)",
+                kanji: "Vた + ことがあります  |  Vたり、Vたりします",
+                word: "～たことがある・～たり～たりする",
+                reading: "Pernah melakukan / Melakukan A, B, dll.",
+                meaning: "[Sou Matome N5 - Minggu 6 Hari 1] 'Vたことがあります' menyatakan pengalaman yang pernah dilakukan di masa lalu. 'Vたり、Vたりします' menyebutkan beberapa contoh kegiatan secara tidak berurutan (waktu mengikuti kata する di akhir).",
+                english: "Past experience (～たことがある) and listing representative actions (～たり～たりする).",
+                example: "私は日本へ行ったことがあります。(Saya pernah pergi ke Jepang.)\n富士山に登ったことがありますか。(Apakah kamu pernah mendaki Gunung Fuji?)\n日曜日は部屋を掃除したり、洗濯したりします。(Hari Minggu saya membersihkan kamar, mencuci baju, dll.)\n昨日は映画を見たり、買い物したりしました。(Kemarin saya menonton film, berbelanja, dll.)"
+            },
+            {
+                id: "sm-n5-10", category: "BUNPOU", level: "N5", bab: "第6週 4日目 (Keinginan & Perbandingan)",
+                kanji: "Vます(hapus ます)+たい / Nがほしい  |  N1よりN2のほうが",
+                word: "～たい・～がほしい・～より～のほうが",
+                reading: "Ingin... / Lebih ... daripada ...",
+                meaning: "[Sou Matome N5 - Minggu 6 Hari 4] 'Vたい' menyatakan keinginan pembicara melakukan sesuatu, 'Nがほしい' menyatakan keinginan memiliki suatu benda, dan 'N1よりN2のほうが[KS]です' membandingkan dua hal (N2 lebih ... dibanding N1).",
+                english: "Desire (～たい / ～がほしい) and comparison between two items (～より～のほうが).",
+                example: "夏休みに北海道へ行きたいです。(Libur musim panas nanti saya ingin pergi ke Hokkaido.)\n新しいパソコンがほしいです。(Saya ingin komputer baru.)\n飛行機は新幹線より速いです。(Pesawat lebih cepat daripada Shinkansen.)\nサッカーと野球とどちらが面白いですか。(Sepak bola dan bisbol, mana yang lebih menarik?)"
+            },
+
+            // --- SOU MATOME N4 BUNPOU (第1週 〜 第6週) ---
+            {
+                id: "sm-n4-1", category: "BUNPOU", level: "N4", bab: "第1週 1日目 (Perubahan Kondisi & Kemampuan)",
+                kanji: "Aくなる / Aになる  |  Vるようになる / Vられる",
+                word: "～くなる・～になる・～ようになる",
+                reading: "Menjadi... / Mulai bisa...",
+                meaning: "[Sou Matome N4 - Minggu 1 Hari 1] Menyatakan perubahan keadaan: Kata sifat-い → く + なる; Kata sifat-な / Kata Benda + に + なる; Kata kerja bentuk kamus (Vる/Vない) + ようになる untuk perubahan kebiasaan atau kemampuan yang tadinya tidak bisa menjadi bisa.",
+                english: "Indicates change of state: i-adj(くなる), na-adj/noun(になる), and verbs(ようになる).",
+                example: "だんだん寒くなりましたね。(Cuacanya perlahan menjadi dingin ya.)\n息子は来年大学生になります。(Anak laki-laki saya tahun depan menjadi mahasiswa.)\n毎日練習して、漢字が書けるようになりました。(Karena berlatih tiap hari, saya jadi bisa menulis kanji.)\n最近、野菜を食べるようになりました。(Akhir-akhir ini saya mulai makan sayuran.)"
+            },
+            {
+                id: "sm-n4-2", category: "BUNPOU", level: "N4", bab: "第1週 4日目 (Dugaan Visual & Kabar/Hearsay)",
+                kanji: "Vます/Aい/Aな + そうです  |  [Bentuk Biasa] + そうです",
+                word: "～そうです（Kelihatan vs Katanya）",
+                reading: "Tampaknya... vs Kabarnya...",
+                meaning: "[Sou Matome N4 - Minggu 1 Hari 4] Perbedaan penting di Sou Matome N4: (1) Bentuk dasar (tanpa ます/い/だ) + そうです berarti 'kelihatannya/tampaknya' berdasarkan penglihatan langsung (khusus いい → よさそうです); (2) Bentuk biasa + そうです berarti 'katanya/kabarnya' berdasarkan info dari orang lain atau berita.",
+                english: "Distinguishes visual appearance (stem + そうです) from hearsay/reported info (plain form + そうです).",
+                example: "空が暗くなりました。雨が降りそうです。(Langit menjadi gelap. Kelihatannya akan turun hujan.)\nこのケーキはとてもおいしそうですね。(Kue ini kelihatannya sangat enak ya.)\n天気予報によると、明日は寒いそうです。(Menurut prakiraan cuaca, katanya besok dingin.)\n田中さんは来月結婚するそうです。(Kabarnya Sdr. Tanaka akan menikah bulan depan.)"
+            },
+            {
+                id: "sm-n4-3", category: "BUNPOU", level: "N4", bab: "第2週 2日目 (Persiapan, Hasil Sengaja & Penyesalan)",
+                kanji: "Vて + おきます / あります / しまいます",
+                word: "～ておく・～てある・～てしまう",
+                reading: "Siapkan dulu / Sudah ter-... / Terlanjur",
+                meaning: "[Sou Matome N4 - Minggu 2 Hari 2] Tiga pola penting bentuk-て: '～ておく' melakukan persiapan lebih awal sebelum suatu acara; '～てある' keadaan hasil perbuatan seseorang yang masih terlihat; '～てしまう' menyelesaikan sampai tuntas atau tidak sengaja/menyesal.",
+                english: "Three key te-form auxiliaries: ～ておく (in advance), ～てある (resultant state), ～てしまう (regret/completion).",
+                example: "会議の前に資料をコピーしておきます。(Sebelum rapat saya fotokopi materinya terlebih dahulu.)\n壁に地図が貼ってあります。(Di dinding sudah tertempel peta.)\n宿題を全部やってしまいました。(Saya sudah menyelesaikan semua PR sampai tuntas.)\n電車の中に傘を忘れてしまいました。(Saya kelupaan payung di dalam kereta.)"
+            },
+            {
+                id: "sm-n4-4", category: "BUNPOU", level: "N4", bab: "第2週 5日目 (Memberi & Menerima Tindakan)",
+                kanji: "Vて + あげます / くれます / もらいます",
+                word: "～てあげる・～てくれる・～てもらう",
+                reading: "Melakukan untuk / Diberi bantuan",
+                meaning: "[Sou Matome N4 - Minggu 2 Hari 5] '～てあげる' = saya melakukan kebaikan untuk orang lain; '～てくれる' = orang lain melakukan kebaikan untuk saya/keluarga saya; '～てもらう' = saya menerima bantuan dari orang lain (pelaku ditandai partikel に).",
+                english: "Giving and receiving favors: ～てあげる (do for someone), ～てくれる (someone does for me), ～てもらう (receive favor).",
+                example: "私はおばあさんの荷物を持ってあげました。(Saya membawakan barang bawaan nenek.)\n友達が日本語を教えてくれました。(Teman mengajari saya bahasa Jepang.)\n友達に自転車を直してもらいました。(Sepeda saya diperbaiki oleh teman.)\n先生に手紙の間違いを直してもらいました。(Kesalahan surat saya dikoreksi oleh guru.)"
+            },
+            {
+                id: "sm-n4-5", category: "BUNPOU", level: "N4", bab: "第3週 1日目 (Pengandaian: と・ば・たら・なら)",
+                kanji: "Vると / Vれば / Vたら / [KB/Bentuk Biasa]なら",
+                word: "～と・～ば・～たら・～なら（Pengandaian）",
+                reading: "Kalau / Jika / Seandainya (Sou Matome N4)",
+                meaning: "[Sou Matome N4 - Minggu 3 Hari 1] Empat bentuk pengandaian: '～と' (hasil otomatis/alam/mesin), '～ば' (syarat umum), '～たら' (paling fleksibel, setelah kejadian A terjadi maka B, bisa diikuti ajakan/permintaan), dan '～なら' (menanggapi topik dari lawan bicara).",
+                english: "Four conditionals: と (automatic), ば (general condition), たら (versatile/after), なら (contextual 'if').",
+                example: "このボタンを押すと、お釣りが出ます。(Kalau menekan tombol ini, uang kembalian keluar.)\n安ければ、買います。(Kalau murah, saya beli.)\n日本へ行ったら、ぜひ富士山に登りたいです。(Kalau pergi ke Jepang, saya ingin sekali mendaki Gn. Fuji.)\nカメラを買うなら、秋葉原がいいですよ。(Kalau mau beli kamera, Akihabara bagus lho.)"
+            },
+            {
+                id: "sm-n4-6", category: "BUNPOU", level: "N4", bab: "第4週 1日目 (Kalimat Pasif 受身形)",
+                kanji: "[Pelaku] に [Vられる / Vれる]",
+                word: "Kalimat Pasif（～られる・～れる）",
+                reading: "Di-... / Terkena dampak (Sou Matome N4)",
+                meaning: "[Sou Matome N4 - Minggu 4 Hari 1] Digunakan ketika subjek menerima tindakan dari pelaku (ditandai に) atau merasa dirugikan/terganggu oleh suatu kejadian (pasif tidak langsung, seperti kehujanan atau bayi menangis).",
+                english: "Passive voice (受身形): used for direct passive actions or indirect 'suffering' passive.",
+                example: "私は先生にほめられました。(Saya dipuji oleh guru.)\n満員電車で足を踏まれました。(Kaki saya terinjak di kereta yang penuh sesak.)\n帰り道で雨に降られました。(Di jalan pulang saya kehujanan.)\n昨夜、隣の部屋の赤ちゃんに泣かれて、眠れませんでした。(Semalam bayi kamar sebelah menangis sehingga saya tidak bisa tidur.)"
+            },
+            {
+                id: "sm-n4-7", category: "BUNPOU", level: "N4", bab: "第4週 4日目 (Kalimat Kausatif 使役形 & Kausatif-Pasif)",
+                kanji: "[Orang] に/を [Vさせる]  |  Vさせられる",
+                word: "Kalimat Kausatif（～させる）& Dipaksa（～させられる）",
+                reading: "Menyuruh / Membiarkan / Terpaksa",
+                meaning: "[Sou Matome N4 - Minggu 4 Hari 4] '～させる' (使役) berarti atasan/orang tua menyuruh atau mengizinkan seseorang melakukan sesuatu. '～させられる' (使役受身) berarti seseorang terpaksa atau disuruh melakukan sesuatu.",
+                english: "Causative (～させる: make/let someone do) and causative-passive (～させられる: forced to do).",
+                example: "部長は私に新しい仕事をさせました。(Kepala bagian menyuruh saya mengerjakan tugas baru.)\n母は子どもに野菜を食べさせました。(Ibu menyuruh anaknya makan sayuran.)\n子どもの時、毎日ピアノを練習させられました。(Waktu kecil, saya disuruh/dipaksa latihan piano setiap hari.)\n会社で3時間も残業させられました。(Di perusahaan saya disuruh lembur sampai 3 jam.)"
+            },
+            {
+                id: "sm-n4-8", category: "BUNPOU", level: "N4", bab: "第5週 2日目 (Tujuan & Kemudahan/Kesulitan)",
+                kanji: "Vる/Nの + ために  |  Vます(hapus ます) + やすい / にくい",
+                word: "～ために・～やすい・～にくい",
+                reading: "Demi/Untuk... / Mudah... / Sulit...",
+                meaning: "[Sou Matome N4 - Minggu 5 Hari 2] '～ために' menyatakan tujuan yang jelas. 'Vます + やすい' menyatakan suatu hal mudah dilakukan, sedangkan 'Vます + にくい' menyatakan suatu hal sulit dilakukan.",
+                english: "Purpose (～ために: in order to) and ease/difficulty of action (～やすい: easy to / ～にくい: hard to).",
+                example: "日本へ留学するために、日本語を勉強しています。(Demi kuliah ke Jepang, saya belajar bahasa Jepang.)\n家族のために一生懸命働きます。(Bekerja keras demi keluarga.)\nこのペンはとても書きやすいです。(Pulpen ini sangat mudah dipakai menulis.)\nこの靴は歩きにくいです。(Sepatu ini sulit/tidak nyaman dipakai berjalan.)"
+            },
+            {
+                id: "sm-n4-9", category: "BUNPOU", level: "N4", bab: "第6週 1日目 (Keigo Dasar: Sonkeigo & Kenjougo)",
+                kanji: "お + Vます + になる  |  お + Vます + する",
+                word: "敬語（Sonkeigo Hormat & Kenjougo Merendah）",
+                reading: "Bahasa Hormat JLPT N4 (Sou Matome N4)",
+                meaning: "[Sou Matome N4 - Minggu 6 Hari 1] Sonkeigo (meninggikan tindakan lawan bicara/atasan): 'お + Vます + になる' atau bentuk pasif '～られる'. Kenjougo (merendahkan tindakan diri sendiri untuk menghormati lawan bicara): 'お + Vます + する / いたす'.",
+                english: "Basic Keigo: Honorifics (お〜になる) to elevate others and Humble forms (お〜する) to lower oneself.",
+                example: "社長はもうお帰りになりました。(Direktur sudah pulang.)\n先生は明日学校に来られますか。(Apakah guru besok akan datang ke sekolah?)\n私がお荷物をお持ちします。(Biar saya yang membawakan barang bawaan Anda.)\n明日、お電話いたします。(Besok saya akan menelepon Anda.)"
+            },
+
+            // --- SOU MATOME N3 BUNPOU (第1週 〜 第6週) ---
+            {
+                id: "sm-n3-1", category: "BUNPOU", level: "N3", bab: "第1週 1日目 (Waktu & Keadaan: うちに・最中に・ばかり)",
+                kanji: "Vている/A/Nの + うちに  |  Vた + ばかりだ",
+                word: "～うちに・～最中に・～たばかり",
+                reading: "Selagi / Di tengah-tengah / Baru saja",
+                meaning: "[Sou Matome N3 - Minggu 1 Hari 1] '～うちに' = selagi keadaan masih berlangsung sebelum berubah. '～最中に' = tepat di tengah-tengah kejadian berlangsung (sering diikuti gangguan tak terduga). 'Vたばかり' = baru saja selesai dilakukan menurut perasaan pembicara.",
+                english: "Time expressions: ～うちに (while/before change), ～最中に (right in the middle of), ～たばかり (just did).",
+                example: "忘れないうちにメモをしておきます。(Saya catat dulu selagi belum lupa.)\n日本にいるうちに、いろいろな所へ旅行したいです。(Selagi berada di Jepang, saya ingin wisata ke berbagai tempat.)\n会議の最中に携帯電話が鳴ってしまった。(Tepat di tengah rapat, ponsel saya berbunyi.)\nさっき昼ごはんを食べたばかりなので、おなかがいっぱいです。(Karena baru saja makan siang tadi, perut saya kenyang.)"
+            },
+            {
+                id: "sm-n3-2", category: "BUNPOU", level: "N3", bab: "第1週 4日目 (Perkiraan & Keyakinan: はずだ・に違いない)",
+                kanji: "[Bentuk Biasa] + はずだ / はずがない / に違いない",
+                word: "～はずだ・～はずがない・～に違いない",
+                reading: "Seharusnya / Tidak mungkin / Pasti",
+                meaning: "[Sou Matome N3 - Minggu 1 Hari 4] '～はずだ' menyatakan keyakinan berdasarkan alasan logis ('seharusnya'). '～はずがない' menyangkal kemungkinan secara logis ('tidak mungkin'). '～に違いない' menyatakan dugaan yang sangat kuat ('pasti').",
+                english: "Logical certainty: ～はずだ (should be), ～はずがない (cannot possibly be), ～に違いない (must be).",
+                example: "鍵をかけたはずなのに、ドアが開いている。(Seharusnya sudah dikunci, tapi pintunya terbuka.)\n彼は昨日入院したばかりだから、今日学校に来るはずがない。(Karena dia baru masuk RS kemarin, tidak mungkin datang ke sekolah hari ini.)\n犯人はあの男に違いない。(Pelakunya pasti pria itu.)\nこんなに難しい問題は、子どもにできるはずがない。(Soal sesulit ini tidak mungkin bisa dikerjakan anak-anak.)"
+            },
+            {
+                id: "sm-n3-3", category: "BUNPOU", level: "N3", bab: "第2週 2日目 (Sebab Positif & Negatif: おかげで・せいで)",
+                kanji: "[Bentuk Biasa / Nの / Aな] + おかげで / せいで",
+                word: "～おかげで・～せいで",
+                reading: "Berkat... vs Gara-gara... (Sou Matome N3)",
+                meaning: "[Sou Matome N3 - Minggu 2 Hari 2] '～おかげで' digunakan untuk penyebab yang membawa hasil positif/baik disertai rasa syukur atau terima kasih. Sebaliknya, '～せいで' digunakan untuk penyebab yang membawa hasil buruk/merugikan.",
+                english: "Cause/reason: ～おかげで (thanks to, positive outcome) vs ～せいで (because of/fault of, negative outcome).",
+                example: "薬を飲んだおかげで、熱が下がりました。(Berkat minum obat, demam saya turun.)\n先生のおかげで、JLPT N3に合格できました。(Berkat guru, saya bisa lulus JLPT N3.)\n電車が遅れたせいで、試験に遅刻してしまった。(Gara-gara kereta terlambat, saya telat mengikuti ujian.)\n昨日飲みすぎたせいで、頭が痛いです。(Gara-gara kemarin terlalu banyak minum, kepala saya sakit.)"
+            },
+            {
+                id: "sm-n3-4", category: "BUNPOU", level: "N3", bab: "第2週 5日目 (Sesuai Instruksi & Perubahan Bertahap)",
+                kanji: "Vる/Vた/Nの + とおりに  |  Vる + につれて",
+                word: "～とおりに・～につれて・～にしたがって",
+                reading: "Sesuai dengan... / Seiring dengan...",
+                meaning: "[Sou Matome N3 - Minggu 2 Hari 5] '～とおりに' berarti melakukan sesuatu persis seperti contoh, petunjuk, atau ucapan. '～につれて / ～にしたがって' menyatakan perubahan B yang ikut terjadi secara bertahap seiring perubahan A.",
+                english: "Exact conformity (～とおりに: just as) and proportional change (～につれて: as A changes, B changes).",
+                example: "私がやるとおりにやってみてください。(Coba lakukan persis seperti yang saya lakukan.)\n説明書のとおりに組み立てました。(Saya merakitnya sesuai buku petunjuk.)\n年をとるにつれて、体力が落ちてきた。(Seiring bertambahnya usia, kekuatan fisik menurun.)\n試験が近づくにつれて、緊張が高まってきた。(Seiring semakin dekatnya ujian, rasa gugup semakin meningkat.)"
+            },
+            {
+                id: "sm-n3-5", category: "BUNPOU", level: "N3", bab: "第3週 1日目 (Keputusan & Usaha: ことにする・ようにする)",
+                kanji: "Vる/Vない + ことにする / ことになる / ようにする",
+                word: "～ことにする・～ことになる・～ようにする",
+                reading: "Memutuskan / Diputuskan / Berusaha agar",
+                meaning: "[Sou Matome N3 - Minggu 3 Hari 1] '～ことにする' = keputusan pribadi; '～ことになる' = keputusan aturan/pihak luar; '～ようにする' = usaha sadar untuk membiasakan atau menghindari suatu perilaku secara berkelanjutan.",
+                english: "Decisions & efforts: ことにする (personal decision), ことになる (external decision), ようにする (make an effort to).",
+                example: "健康のために、毎日30分歩くことにしました。(Demi kesehatan, saya memutuskan berjalan kaki 30 menit tiap hari.)\n来月から大阪の支社で働くことになりました。(Diputuskan bahwa mulai bulan depan saya bekerja di cabang Osaka.)\n毎日野菜を食べるようにしています。(Saya berusaha membiasakan makan sayur setiap hari.)\n遅刻しないようにしています。(Saya berusaha agar tidak terlambat.)"
+            },
+            {
+                id: "sm-n3-6", category: "BUNPOU", level: "N3", bab: "第3週 4日目 (Hubungan & Topik: に対して・について・によって)",
+                kanji: "[Kata Benda] に + 対して / ついて / よって",
+                word: "～に対して・～について・～によって",
+                reading: "Terhadap / Tentang / Oleh & Tergantung",
+                meaning: "[Sou Matome N3 - Minggu 3 Hari 4] Tiga pola partikel majemuk utama di Sou Matome N3: '～に対して' (terhadap seseorang / perbandingan kontras), '～について' (tentang suatu topik), dan '～によって' (oleh pelaku / cara / tergantung pada).",
+                english: "Compound particles: ～に対して (towards/whereas), ～について (about), ～によって (by/depending on).",
+                example: "お客様に対して丁寧な言葉を使います。(Menggunakan bahasa sopan terhadap pelanggan.)\n日本の文化についてレポートを書いています。(Saya sedang menulis laporan tentang budaya Jepang.)\n人によって考え方が違います。(Cara berpikir berbeda tergantung orangnya.)\nこの絵は有名な画家によって描かれました。(Lukisan ini dilukis oleh pelukis terkenal.)"
+            },
+            {
+                id: "sm-n3-7", category: "BUNPOU", level: "N3", bab: "第4週 2日目 (Meskipun & Bertentangan: にもかかわらず・くせに)",
+                kanji: "[Bentuk Biasa / N・Aな] + にもかかわらず / くせに",
+                word: "～にもかかわらず・～くせに",
+                reading: "Meskipun... / Padahal... (bernada kritik)",
+                meaning: "[Sou Matome N3 - Minggu 4 Hari 2] '～にもかかわらず' berarti 'meskipun demikian' (gaya bahasa formal, hasil bertolak belakang dengan kenyataan). '～くせに' berarti 'padahal...' dengan nuansa menyalahkan, kesal, atau mengkritik lawan bicara.",
+                english: "Contrast/concession: ～にもかかわらず (despite/in spite of) and ～くせに (even though, critical tone).",
+                example: "大雨にもかかわらず、大勢の人が集まった。(Meskipun hujan deras, banyak orang berkumpul.)\n彼は自分では何もしないくせに、文句ばかり言う。(Dia padahal tidak melakukan apa-apa sendiri, tapi mengeluh melulu.)\n知っているくせに、教えてくれない。(Padahal dia tahu, tapi tidak mau memberi tahu.)\n忙しいにもかかわらず、来てくださってありがとうございます。(Terima kasih sudah datang meskipun sedang sibuk.)"
+            },
+            {
+                id: "sm-n3-8", category: "BUNPOU", level: "N3", bab: "第5週 1日目 (Dugaan & Kesan: らしい・っぽい・がちだ)",
+                kanji: "N + らしい / っぽい  |  Vます(hapus ます)/N + がちだ",
+                word: "～らしい・～っぽい・～がちだ",
+                reading: "Khas / Kekanak-kanakan / Cenderung",
+                meaning: "[Sou Matome N3 - Minggu 5 Hari 1] Akhiran pembentuk sifat di Sou Matome N3: '～らしい' (khas/sesuai citra idealnya), '～っぽい' (terkesan seperti/mudah), dan '～がちだ' (cenderung melakukan atau mengalami hal yang kurang baik).",
+                english: "Suffixes: ～らしい (typical of), ～っぽい (-ish / prone to), ～がちだ (tend to do something undesirable).",
+                example: "今日は春らしい暖かい天気ですね。(Hari ini cuaca hangat yang khas musim semi ya.)\n彼は大人なのに、まだ子どもっぽいところがある。(Meskipun sudah dewasa, dia masih punya sifat kekanak-kanakan.)\n最近、忙しくて風邪をひきがちだ。(Akhir-akhir ini karena sibuk saya cenderung mudah masuk angin.)\n一人暮らしだと、野菜が不足しがちになる。(Kalau tinggal sendirian, cenderung kekurangan sayur.)"
+            },
+            {
+                id: "sm-n3-9", category: "BUNPOU", level: "N3", bab: "第6週 1日目 (Penekanan & Pembatasan: こそ・さえ・しかない)",
+                kanji: "N + こそ / さえ  |  Vる + しかない",
+                word: "～こそ・～さえ・～しかない",
+                reading: "Justru... / Bahkan... / Tidak ada cara lain selain...",
+                meaning: "[Sou Matome N3 - Minggu 6 Hari 1] '～こそ' menekankan kata sebelumnya ('justru inilah'). '～さえ' menunjukkan contoh paling ekstrem ('bahkan... saja'). 'Vるしかない' berarti tidak ada pilihan lain selain melakukan hal tersebut.",
+                english: "Emphasis & limits: ～こそ (precisely), ～さえ (even), ～しかない (have no choice but to).",
+                example: "今年こそJLPTに合格したいです。(Justru tahun inilah saya ingin lulus JLPT.)\nこちらこそ、よろしくお願いします。(Justru saya yang berterima kasih, mohon bantuannya.)\n忙しくて、昼ごはんを食べる時間さえない。(Saking sibuknya, bahkan waktu makan siang saja tidak ada.)\n電車が止まったので、歩いて帰るしかない。(Karena kereta berhenti, tidak ada pilihan lain selain jalan kaki pulang.)"
+            }
+        ];
+
+        // Embedded Data untuk Export HTML Offline
+        const EMBEDDED_STATUS_MAP = {};
+        const EMBEDDED_CUSTOM_EDITS = {};
+        const EMBEDDED_CUSTOM_CARDS = [];
+        const EMBEDDED_DELETED_IDS = [];
+
+        function loadInitialBundle() {
+            try {
+                const rawMaster = safeStorage.get(MASTER_STORAGE_KEY);
+                if (rawMaster) {
+                    const parsed = JSON.parse(rawMaster);
+                    if (parsed && typeof parsed === 'object') {
+                        return {
+                            statusMap: parsed.statusMap || {},
+                            customEdits: parsed.customEdits || {},
+                            customCards: Array.isArray(parsed.customCards) ? parsed.customCards : [],
+                            deletedIds: Array.isArray(parsed.deletedIds) ? parsed.deletedIds : [],
+                            speechRate: typeof parsed.speechRate === 'number' ? parsed.speechRate : 1.0
+                        };
+                    }
+                }
+            } catch (e) {}
+
+            let legacyStatus = {};
+            let legacyEdits = {};
+            let legacyCustoms = [];
+            let legacyDeleted = [];
+            let legacyRate = 1.0;
+            try {
+                legacyStatus = JSON.parse(safeStorage.get('kanji_v4_status') || '{}');
+                legacyEdits = JSON.parse(safeStorage.get('kanji_v4_edits') || '{}');
+                legacyCustoms = JSON.parse(safeStorage.get('kanji_v4_customs') || '[]');
+                legacyDeleted = JSON.parse(safeStorage.get('kanji_v4_deleted') || '[]');
+                legacyRate = parseFloat(safeStorage.get('kanji_v4_rate') || '1.0') || 1.0;
+            } catch (e) {}
+
+            return {
+                statusMap: legacyStatus,
+                customEdits: legacyEdits,
+                customCards: legacyCustoms,
+                deletedIds: legacyDeleted,
+                speechRate: legacyRate
+            };
+        }
+
+        const initialBundle = loadInitialBundle();
+
+        let statusMap = Object.keys(EMBEDDED_STATUS_MAP).length > 0
+            ? { ...EMBEDDED_STATUS_MAP }
+            : initialBundle.statusMap;
+
+        let customEdits = Object.keys(EMBEDDED_CUSTOM_EDITS).length > 0
+            ? { ...EMBEDDED_CUSTOM_EDITS }
+            : initialBundle.customEdits;
+
+        let customCards = EMBEDDED_CUSTOM_CARDS.length > 0
+            ? [...EMBEDDED_CUSTOM_CARDS]
+            : initialBundle.customCards;
+
+        let deletedIds = EMBEDDED_DELETED_IDS.length > 0
+            ? [...EMBEDDED_DELETED_IDS]
+            : initialBundle.deletedIds;
+
+        const defaultCardMap = new Map(defaultKanjiData.map(item => [item.id, item]));
+        let kanjiData = [];
+
+        function rebuildKanjiData() {
+            const deletedSet = new Set(deletedIds);
+            const mergedDefaults = defaultKanjiData
+                .filter(item => !deletedSet.has(item.id))
+                .map(item => {
+                    const base = { category: item.category || 'KANJI', ...item };
+                    return customEdits[item.id] ? { ...base, ...customEdits[item.id], isEdited: true } : base;
+                });
+
+            const mergedCustoms = customCards
+                .filter(item => !deletedSet.has(item.id))
+                .map(item => ({ category: item.category || 'KANJI', ...item, isCustom: true }));
+
+            kanjiData = [...mergedDefaults, ...mergedCustoms];
+        }
+
+        rebuildKanjiData();
+
+        // =====================================================================
+        // 3. INISIALISASI STATE & REFERENSI ELEMEN DOM
+        // =====================================================================
+        let currentMode = 'FLASHCARD';
+        let selectedCategory = 'KANJI';
+        let filteredCards = [...kanjiData];
+        let currentIndex = 0;
+        let filteredBunpou = [];
+        let bunpouPageIndex = 0;
+        let isFlipped = false;
+        let editingCardId = null;
+        let autoSpeakOnFlip = true;
+        let speechRate = initialBundle.speechRate || 1.0;
+
+        let quizDeck = [];
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = 0;
+        let wrongCards = [];
+        let isQuestionEvaluated = false;
+
+        const tabFlashcard = document.getElementById('tabFlashcard');
+        const tabQuiz = document.getElementById('tabQuiz');
+        const quizBadgeCount = document.getElementById('quizBadgeCount');
+        const statusBanner = document.getElementById('statusBanner');
+
+        const filterGrid = document.getElementById('filterGrid');
+        const levelFilter = document.getElementById('levelFilter');
+        const chapterFilter = document.getElementById('chapterFilter');
+        const statusFilter = document.getElementById('statusFilter');
+        const statusFilterWrapper = document.getElementById('statusFilterWrapper');
+        const quizSourceWrapper = document.getElementById('quizSourceWrapper');
+        const quizSourceFilter = document.getElementById('quizSourceFilter');
+        const searchBarWrapper = document.getElementById('searchBarWrapper');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+        const flashcardMeta = document.getElementById('flashcardMeta');
+        const counterText = document.getElementById('counterText');
+        const statHafalan = document.getElementById('statHafalan');
+        const statSelanjutnya = document.getElementById('statSelanjutnya');
+        const statSusah = document.getElementById('statSusah');
+        const statBelum = document.getElementById('statBelum');
+        const progressBar = document.getElementById('progressBar');
+
+        const flashcardView = document.getElementById('flashcardView');
+        const flashcardFooter = document.getElementById('flashcardFooter');
+        const bunpouBookView = document.getElementById('bunpouBookView');
+        const bunpouBookStage = document.getElementById('bunpouBookStage');
+        const bunpouPageCounter = document.getElementById('bunpouPageCounter');
+        const bunpouProgressBar = document.getElementById('bunpouProgressBar');
+        const quizView = document.getElementById('quizView');
+        const cardBox = document.getElementById('cardBox');
+        const cardInner = document.getElementById('cardInner');
+        const emptyState = document.getElementById('emptyState');
+
+        const frontBadge = document.getElementById('frontBadge');
+        const backBadge = document.getElementById('backBadge');
+        const frontEditedTag = document.getElementById('frontEditedTag');
+        const backEditedTag = document.getElementById('backEditedTag');
+        const frontStatusTag = document.getElementById('frontStatusTag');
+        const backStatusTag = document.getElementById('backStatusTag');
+        const frontSubLabel = document.getElementById('frontSubLabel');
+        const frontRootKanji = document.getElementById('frontRootKanji');
+        const frontWord = document.getElementById('frontWord');
+        const backReading = document.getElementById('backReading');
+        const backWord = document.getElementById('backWord');
+        const backMeaning = document.getElementById('backMeaning');
+        const backEnglish = document.getElementById('backEnglish');
+        const backExample = document.getElementById('backExample');
+
+        const btnHafalan = document.getElementById('btnHafalan');
+        const btnSelanjutnya = document.getElementById('btnSelanjutnya');
+        const btnSusah = document.getElementById('btnSusah');
+
+        const startMenuScreen = document.getElementById('startMenuScreen');
+        const appHeader = document.getElementById('appHeader');
+        const headerCategoryTitle = document.getElementById('headerCategoryTitle');
+        const headerCategorySubtitle = document.getElementById('headerCategorySubtitle');
+        const kanjiModeTabs = document.getElementById('kanjiModeTabs');
+        const bookAddBunpouBtn = document.getElementById('bookAddBunpouBtn');
+        const toggleAutoAudioBtn = document.getElementById('toggleAutoAudioBtn');
+
+        function enterCategoryApp(cat) {
+            selectedCategory = cat;
+            startMenuScreen.classList.add('hidden');
+            appHeader.classList.remove('hidden');
+
+            levelFilter.value = 'ALL';
+            searchInput.value = '';
+            updateChapterOptions();
+
+            if (cat === 'BUNPOU') {
+                currentMode = 'BOOK';
+                headerCategoryTitle.textContent = 'Buku Bunpou Sou Matome';
+                headerCategorySubtitle.textContent = '日本語総まとめ 文法 (Minggu & Hari, Rumus, Penjelasan & Contoh)';
+                toggleAutoAudioBtn.classList.add('hidden');
+                kanjiModeTabs.classList.add('hidden');
+                bookAddBunpouBtn.classList.remove('hidden');
+
+                filterGrid.className = 'grid grid-cols-2 gap-2';
+                statusFilterWrapper.classList.add('hidden');
+                quizSourceWrapper.classList.add('hidden');
+                searchBarWrapper.classList.remove('hidden');
+                searchInput.placeholder = 'Cari pola Sou Matome, minggu/hari, rumus, atau contoh...';
+
+                flashcardMeta.classList.add('hidden');
+                flashcardView.classList.add('hidden');
+                flashcardFooter.classList.add('hidden');
+                quizView.classList.add('hidden');
+                bunpouBookView.classList.remove('hidden');
+                bunpouPageIndex = 0;
+                renderBunpouBook();
+            } else {
+                headerCategoryTitle.textContent = 'Materi Kanji';
+                headerCategorySubtitle.textContent = 'Ketuk kartu untuk balik & dengar suara';
+                toggleAutoAudioBtn.classList.remove('hidden');
+                kanjiModeTabs.classList.remove('hidden');
+                bookAddBunpouBtn.classList.add('hidden');
+
+                filterGrid.className = 'grid grid-cols-3 gap-2';
+                searchInput.placeholder = 'Cari kanji, hiragana, atau arti...';
+                bunpouBookView.classList.add('hidden');
+                switchMode('FLASHCARD');
+            }
+        }
+
+        function returnToStartMenu() {
+            startMenuScreen.classList.remove('hidden');
+            appHeader.classList.add('hidden');
+            flashcardView.classList.add('hidden');
+            flashcardFooter.classList.add('hidden');
+            bunpouBookView.classList.add('hidden');
+            quizView.classList.add('hidden');
+        }
+
+        document.getElementById('startKanjiBtn').addEventListener('click', () => enterCategoryApp('KANJI'));
+        document.getElementById('startBunpouBtn').addEventListener('click', () => enterCategoryApp('BUNPOU'));
+        document.getElementById('backToMenuBtn').addEventListener('click', returnToStartMenu);
+        bookAddBunpouBtn.addEventListener('click', () => openModal(null));
+
+        // =====================================================================
+        // 4. AUDIO SYSTEM (AUTO-PLAY ON FLIP + MOBILE/DESKTOP ENGINE)
+        // =====================================================================
+        let availableVoices = [];
+
+        function refreshVoices() {
+            if ('speechSynthesis' in window) {
+                availableVoices = window.speechSynthesis.getVoices();
+            }
+        }
+        refreshVoices();
+        if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = refreshVoices;
+        }
+
+        toggleAutoAudioBtn.addEventListener('click', () => {
+            autoSpeakOnFlip = !autoSpeakOnFlip;
+            if (autoSpeakOnFlip) {
+                toggleAutoAudioBtn.textContent = '🔊 Suara Otomatis: ON';
+                toggleAutoAudioBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-950/80 border border-emerald-700/70 text-emerald-300 transition';
+            } else {
+                toggleAutoAudioBtn.textContent = '🔇 Suara Otomatis: OFF';
+                toggleAutoAudioBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-900 border border-zinc-700 text-zinc-400 transition';
+            }
+        });
+
+        function triggerSpeakPulse(langType) {
+            const selector = langType === 'JP' ? '.icon-jp' : '.icon-en';
+            document.querySelectorAll(selector).forEach(el => {
+                el.classList.remove('is-speaking');
+                void el.offsetWidth;
+                el.classList.add('is-speaking');
+                setTimeout(() => el.classList.remove('is-speaking'), 1100);
+            });
+        }
+
+        function sanitizeJapaneseForSpeech(text) {
+            return String(text || '')
+                .replace(/（.*?）/g, '')
+                .replace(/\(.*?\)/g, '')
+                .replace(/～/g, '')
+                .replace(/・/g, '、')
+                .split('/')[0]
+                .trim();
+        }
+
+        function speakText(text, langCode, langType) {
+            if (!text || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = langCode;
+                utter.rate = speechRate;
+
+                if (availableVoices.length === 0) refreshVoices();
+                const targetPrefix = langCode.split('-')[0].toLowerCase();
+                const matchedVoice = availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(targetPrefix));
+                if (matchedVoice) utter.voice = matchedVoice;
+
+                triggerSpeakPulse(langType);
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        }
+
+        function getActiveCard() {
+            if (currentMode === 'QUIZ') {
+                return quizDeck[quizIndex] || null;
+            }
+            return filteredCards[currentIndex] || null;
+        }
+
+        function speakCurrentJp() {
+            const card = getActiveCard();
+            if (!card) return;
+            const rawText = card.reading || card.word || '';
+            const cleanJp = sanitizeJapaneseForSpeech(rawText);
+            if (cleanJp) speakText(cleanJp, 'ja-JP', 'JP');
+        }
+
+        function speakCurrentEn() {
+            const card = getActiveCard();
+            if (!card) return;
+            const enText = (card.english || card.meaning || '').split('/')[0].trim();
+            if (enText) speakText(enText, 'en-US', 'EN');
+        }
+
+        document.getElementById('backAudioJpBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            speakCurrentJp();
+        });
+        document.getElementById('backAudioEnBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            speakCurrentEn();
+        });
+        document.getElementById('quizAudioJpBtn').addEventListener('click', speakCurrentJp);
+        document.getElementById('quizAudioEnBtn').addEventListener('click', speakCurrentEn);
+
+        // =====================================================================
+        // 5. PERSISTENCE & EXPORT OFFLINE HTML
+        // =====================================================================
+        function getCardStatus(id) {
+            return statusMap[id] || 'UNMARKED';
+        }
+
+        function persistAllData(customMessage = null) {
+            const bundle = {
+                statusMap,
+                customEdits,
+                customCards,
+                deletedIds,
+                speechRate
+            };
+            safeStorage.set(MASTER_STORAGE_KEY, JSON.stringify(bundle));
+            if (customMessage) {
+                statusBanner.textContent = customMessage;
+            }
+        }
+
+        function triggerDownloadOfflineHtml() {
+            try {
+                let htmlSource = document.documentElement.outerHTML;
+                htmlSource = htmlSource.replace(
+                    /const EMBEDDED_STATUS_MAP = \{[\s\S]*?\};/,
+                    `const EMBEDDED_STATUS_MAP = ${JSON.stringify(statusMap)};`
+                );
+                htmlSource = htmlSource.replace(
+                    /const EMBEDDED_CUSTOM_EDITS = \{[\s\S]*?\};/,
+                    `const EMBEDDED_CUSTOM_EDITS = ${JSON.stringify(customEdits)};`
+                );
+                htmlSource = htmlSource.replace(
+                    /const EMBEDDED_CUSTOM_CARDS = \[[\s\S]*?\];/,
+                    `const EMBEDDED_CUSTOM_CARDS = ${JSON.stringify(customCards)};`
+                );
+                htmlSource = htmlSource.replace(
+                    /const EMBEDDED_DELETED_IDS = \[[\s\S]*?\];/,
+                    `const EMBEDDED_DELETED_IDS = ${JSON.stringify(deletedIds)};`
+                );
+
+                const blob = new Blob(['<!DOCTYPE html>\n' + htmlSource], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'flashcard_kanji_buku_bunpou_soumatome_n5_n3.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                statusBanner.textContent = 'File HTML offline berhasil diunduh!';
+            } catch (e) {
+                statusBanner.textContent = 'Gagal mengunduh file offline.';
+            }
+        }
+
+        document.getElementById('downloadHtmlBtn').addEventListener('click', triggerDownloadOfflineHtml);
+        document.getElementById('bookOfflineBtn').addEventListener('click', triggerDownloadOfflineHtml);
+
+        // =====================================================================
+        // 6. RENDER BUKU BUNPOU SOU MATOME (1 POLA PER SLIDE / HALAMAN GESER)
+        // =====================================================================
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderBunpouBook() {
+            const level = levelFilter.value;
+            const bab = chapterFilter.value;
+            const query = searchInput.value.trim().toLowerCase();
+
+            clearSearchBtn.classList.toggle('hidden', query.length === 0);
+
+            filteredBunpou = kanjiData.filter(item => {
+                if ((item.category || 'KANJI') !== 'BUNPOU') return false;
+                const matchLevel = level === 'ALL' || item.level === level;
+                const matchBab = bab === 'ALL' || item.bab === bab;
+                const matchQuery = !query ||
+                    item.bab.toLowerCase().includes(query) ||
+                    item.kanji.toLowerCase().includes(query) ||
+                    item.word.toLowerCase().includes(query) ||
+                    item.reading.toLowerCase().includes(query) ||
+                    item.meaning.toLowerCase().includes(query) ||
+                    (item.english && item.english.toLowerCase().includes(query)) ||
+                    (item.example && item.example.toLowerCase().includes(query));
+                return matchLevel && matchBab && matchQuery;
+            });
+
+            const total = filteredBunpou.length;
+            if (total === 0) {
+                bunpouPageCounter.textContent = 'Halaman 0 dari 0';
+                bunpouProgressBar.style.width = '0%';
+                bunpouBookStage.innerHTML = `
+                    <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-8 text-center flex flex-col items-center justify-center gap-3 my-auto">
+                        <p class="text-base font-bold text-zinc-200">Pola Kalimat Tidak Ditemukan</p>
+                        <p class="text-xs text-zinc-400">Ubah filter level/minggu atau klik <strong>+ Tambah Pola</strong> untuk mencatat materi Sou Matome baru.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            if (bunpouPageIndex >= total) bunpouPageIndex = total - 1;
+            if (bunpouPageIndex < 0) bunpouPageIndex = 0;
+
+            const item = filteredBunpou[bunpouPageIndex];
+            bunpouPageCounter.textContent = `Halaman ${bunpouPageIndex + 1} dari ${total}`;
+            bunpouProgressBar.style.width = `${((bunpouPageIndex + 1) / total) * 100}%`;
+
+            const badgeColor = item.level === 'N5'
+                ? 'bg-emerald-950 text-emerald-300 border-emerald-800/70'
+                : item.level === 'N4'
+                    ? 'bg-sky-950 text-sky-300 border-sky-800/70'
+                    : 'bg-purple-950 text-purple-300 border-purple-800/70';
+
+            const editedBadge = (item.isEdited || item.isCustom)
+                ? `<span class="px-2 py-0.5 bg-amber-950/80 text-amber-300 border border-amber-700/60 text-[11px] font-semibold rounded-md">${item.isCustom ? 'Baru' : 'Diedit'}</span>`
+                : '';
+
+            // Pisahkan banyak contoh kalimat berdasarkan baris baru (\n)
+            const exampleLines = String(item.example || '')
+                .split('\n')
+                .map(line => line.trim())
+                .filter(Boolean);
+
+            const examplesHtml = exampleLines.map((line, i) => {
+                const matchTranslation = line.match(/^(.+?)\s*\((.+)\)$/);
+                const jpLine = matchTranslation ? matchTranslation[1].trim() : line;
+                const idLine = matchTranslation ? matchTranslation[2].trim() : '';
+                const cleanJp = sanitizeJapaneseForSpeech(jpLine);
+
+                return `
+                <div class="bg-zinc-950/90 border border-emerald-900/40 rounded-xl p-3 flex items-start justify-between gap-2.5">
+                    <div class="flex flex-col gap-0.5">
+                        <div class="flex items-center gap-1.5">
+                            <span class="px-1.5 py-0.2 rounded bg-emerald-900/50 text-emerald-300 text-[10px] font-bold">Contoh ${i + 1}</span>
+                        </div>
+                        <p class="font-jp text-sm sm:text-base font-medium text-white leading-relaxed mt-0.5">${escapeHtml(jpLine)}</p>
+                        ${idLine ? `<p class="text-xs text-zinc-400 leading-relaxed">${escapeHtml(idLine)}</p>` : ''}
+                    </div>
+                    <button type="button" data-speak-jp="${escapeHtml(cleanJp)}" class="book-speak-btn shrink-0 px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 active:bg-rose-500/40 border border-rose-400/30 text-rose-200 text-xs font-semibold transition flex items-center gap-1" title="Dengar pengucapan contoh ${i + 1}">
+                        <span>🔊</span>
+                        <span class="hidden sm:inline">Dengar</span>
+                    </button>
+                </div>
+                `;
+            }).join('');
+
+            bunpouBookStage.innerHTML = `
+                <article class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4">
+                    <!-- Top Header: Level, Minggu/Hari Sou Matome & Tombol Edit -->
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="font-jp px-2.5 py-1 border text-xs font-bold rounded-md ${badgeColor}">${escapeHtml(item.level)} • ${escapeHtml(item.bab)}</span>
+                            ${editedBadge}
+                        </div>
+                        <button type="button" data-edit-id="${escapeHtml(item.id)}" class="book-edit-btn px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-emerald-900/60 text-zinc-300 hover:text-emerald-200 text-xs font-medium transition flex items-center gap-1 shrink-0">
+                            <span>✏️ Edit</span>
+                        </button>
+                    </div>
+
+                    <!-- Judul Pola & Arti Singkat -->
+                    <div class="border-b border-zinc-800 pb-3">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Pola Kalimat (文型):</p>
+                        <h2 class="font-jp text-2xl sm:text-3xl font-bold text-white leading-snug">${escapeHtml(item.word)}</h2>
+                        <p class="text-sm sm:text-base font-semibold text-emerald-400 mt-1">${escapeHtml(item.reading)}</p>
+                    </div>
+
+                    <!-- Kotak Rumus Sambungan Sou Matome -->
+                    <div class="bg-zinc-950 border border-amber-500/30 rounded-xl p-3.5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-400/90 mb-1">Rumus Sambungan (接続):</p>
+                        <p class="font-jp text-sm sm:text-base font-bold text-amber-200">${escapeHtml(item.kanji)}</p>
+                    </div>
+
+                    <!-- Penjelasan Lengkap -->
+                    <div class="flex flex-col gap-1.5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Penjelasan Mudah:</p>
+                        <p class="text-sm text-zinc-200 leading-relaxed">${escapeHtml(item.meaning)}</p>
+                        ${item.english ? `<p class="text-xs text-sky-300/90 italic leading-relaxed mt-0.5">${escapeHtml(item.english)}</p>` : ''}
+                    </div>
+
+                    <!-- Banyak Contoh Kalimat (例文) -->
+                    ${exampleLines.length > 0 ? `
+                    <div class="bg-emerald-950/15 border border-emerald-900/40 rounded-xl p-3.5 flex flex-col gap-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Contoh Kalimat (例文 • ${exampleLines.length} Contoh):</span>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            ${examplesHtml}
+                        </div>
+                    </div>
+                    ` : ''}
+                </article>
+            `;
+
+            bunpouBookStage.querySelectorAll('.book-edit-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-edit-id');
+                    const card = kanjiData.find(c => c.id === id);
+                    if (card) openModal(card);
+                });
+            });
+
+            bunpouBookStage.querySelectorAll('.book-speak-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const txt = btn.getAttribute('data-speak-jp');
+                    if (txt) speakText(txt, 'ja-JP', 'JP');
+                });
+            });
+        }
+
+        function nextBunpouPage() {
+            if (filteredBunpou.length === 0) return;
+            bunpouPageIndex = (bunpouPageIndex + 1) % filteredBunpou.length;
+            renderBunpouBook();
+        }
+
+        function prevBunpouPage() {
+            if (filteredBunpou.length === 0) return;
+            bunpouPageIndex = (bunpouPageIndex - 1 + filteredBunpou.length) % filteredBunpou.length;
+            renderBunpouBook();
+        }
+
+        document.getElementById('bunpouNextBtn').addEventListener('click', nextBunpouPage);
+        document.getElementById('bunpouPrevBtn').addEventListener('click', prevBunpouPage);
+
+        // Gestur Geser (Touch Swipe) untuk Halaman Buku Bunpou di HP/Tablet
+        let touchStartX = 0;
+        let touchStartY = 0;
+        bunpouBookStage.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches.length === 1) {
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }
+        }, { passive: true });
+
+        bunpouBookStage.addEventListener('touchend', (e) => {
+            if (!e.changedTouches || e.changedTouches.length === 0) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+                if (dx < 0) nextBunpouPage();
+                else prevBunpouPage();
+            }
+        }, { passive: true });
+
+        // =====================================================================
+        // 7. MODAL TAMBAH & EDIT KARTU / POLA BUNPOU
+        // =====================================================================
+        const editorModal = document.getElementById('editorModal');
+        const editorForm = document.getElementById('editorForm');
+        const modalTitle = document.getElementById('modalTitle');
+        const editCategory = document.getElementById('editCategory');
+        const editLevel = document.getElementById('editLevel');
+        const editBab = document.getElementById('editBab');
+        const editKanji = document.getElementById('editKanji');
+        const editWord = document.getElementById('editWord');
+        const editReading = document.getElementById('editReading');
+        const editMeaning = document.getElementById('editMeaning');
+        const editEnglish = document.getElementById('editEnglish');
+        const editExample = document.getElementById('editExample');
+        const resetDefaultCardBtn = document.getElementById('resetDefaultCardBtn');
+        const deleteCardBtn = document.getElementById('deleteCardBtn');
+
+        function openModal(card = null) {
+            if (card) {
+                editingCardId = card.id;
+                modalTitle.textContent = (card.category === 'BUNPOU') ? 'Edit Pola Sou Matome' : 'Edit Kartu Kanji';
+                editCategory.value = card.category || 'KANJI';
+                editLevel.value = card.level || 'N5';
+                editBab.value = card.bab || 'Bab 1';
+                editKanji.value = card.kanji || '';
+                editWord.value = card.word || '';
+                editReading.value = card.reading || '';
+                editMeaning.value = card.meaning || '';
+                editEnglish.value = card.english || '';
+                editExample.value = card.example || '';
+
+                const isDefault = defaultCardMap.has(card.id);
+                resetDefaultCardBtn.classList.toggle('hidden', !isDefault || !customEdits[card.id]);
+                deleteCardBtn.classList.remove('hidden');
+            } else {
+                editingCardId = null;
+                modalTitle.textContent = selectedCategory === 'BUNPOU' ? 'Tambah Pola Sou Matome Baru' : 'Tambah Kartu Kanji Baru';
+                editCategory.value = selectedCategory || 'KANJI';
+                editLevel.value = levelFilter.value !== 'ALL' ? levelFilter.value : 'N5';
+                editBab.value = chapterFilter.value !== 'ALL'
+                    ? chapterFilter.value
+                    : (selectedCategory === 'BUNPOU' ? '第1週 1日目' : 'Bab 1');
+                editKanji.value = '';
+                editWord.value = '';
+                editReading.value = '';
+                editMeaning.value = '';
+                editEnglish.value = '';
+                editExample.value = '';
+
+                resetDefaultCardBtn.classList.add('hidden');
+                deleteCardBtn.classList.add('hidden');
+            }
+            editorModal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            editorModal.classList.add('hidden');
+            editingCardId = null;
+        }
+
+        document.getElementById('openAddModalBtn').addEventListener('click', () => openModal(null));
+        document.getElementById('emptyAddBtn').addEventListener('click', () => openModal(null));
+        document.getElementById('frontEditBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (filteredCards[currentIndex]) openModal(filteredCards[currentIndex]);
+        });
+        document.getElementById('backEditBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (filteredCards[currentIndex]) openModal(filteredCards[currentIndex]);
+        });
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+        editorModal.addEventListener('click', (e) => {
+            if (e.target === editorModal) closeModal();
+        });
+
+        editorForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const updated = {
+                category: editCategory.value,
+                level: editLevel.value,
+                bab: editBab.value.trim() || 'Bab 1',
+                kanji: editKanji.value.trim(),
+                word: editWord.value.trim(),
+                reading: editReading.value.trim(),
+                meaning: editMeaning.value.trim(),
+                english: editEnglish.value.trim(),
+                example: editExample.value.trim()
+            };
+
+            let targetId = editingCardId;
+            const prevChapter = chapterFilter.value;
+
+            if (targetId) {
+                if (defaultCardMap.has(targetId)) {
+                    customEdits[targetId] = { ...updated };
+                } else {
+                    const idx = customCards.findIndex(c => c.id === targetId);
+                    if (idx !== -1) customCards[idx] = { ...customCards[idx], ...updated };
+                }
+                persistAllData('Perubahan tersimpan!');
+            } else {
+                targetId = 'custom-' + Date.now();
+                customCards.push({ id: targetId, ...updated });
+                persistAllData('Data baru berhasil ditambahkan!');
+            }
+
+            rebuildKanjiData();
+            if (updated.category !== selectedCategory) {
+                enterCategoryApp(updated.category);
+            } else {
+                updateChapterOptions();
+                if ([...chapterFilter.options].some(o => o.value === prevChapter)) {
+                    chapterFilter.value = prevChapter;
+                }
+                if (selectedCategory === 'BUNPOU') {
+                    renderBunpouBook();
+                    const bIdx = filteredBunpou.findIndex(c => c.id === targetId);
+                    if (bIdx !== -1) {
+                        bunpouPageIndex = bIdx;
+                        renderBunpouBook();
+                    }
+                } else {
+                    applyFilters();
+                    const foundIdx = filteredCards.findIndex(c => c.id === targetId);
+                    if (foundIdx !== -1) {
+                        currentIndex = foundIdx;
+                        renderCard();
+                    }
+                    if (currentMode === 'QUIZ') initQuiz();
+                }
+            }
+            closeModal();
+        });
+
+        resetDefaultCardBtn.addEventListener('click', () => {
+            if (!editingCardId || !defaultCardMap.has(editingCardId)) return;
+            const targetId = editingCardId;
+            delete customEdits[targetId];
+            persistAllData('Dikembalikan ke versi bawaan!');
+            rebuildKanjiData();
+            if (selectedCategory === 'BUNPOU') {
+                renderBunpouBook();
+            } else {
+                applyFilters();
+                const pos = filteredCards.findIndex(c => c.id === targetId);
+                if (pos !== -1) {
+                    currentIndex = pos;
+                    renderCard();
+                }
+            }
+            closeModal();
+        });
+
+        deleteCardBtn.addEventListener('click', () => {
+            if (!editingCardId) return;
+            const targetId = editingCardId;
+            if (defaultCardMap.has(targetId)) {
+                if (!deletedIds.includes(targetId)) deletedIds.push(targetId);
+                delete customEdits[targetId];
+            } else {
+                customCards = customCards.filter(c => c.id !== targetId);
+            }
+            delete statusMap[targetId];
+            persistAllData('Berhasil dihapus.');
+            rebuildKanjiData();
+            updateChapterOptions();
+            if (selectedCategory === 'BUNPOU') {
+                renderBunpouBook();
+            } else {
+                applyFilters();
+                if (currentMode === 'QUIZ') initQuiz();
+            }
+            closeModal();
+        });
+
+        // =====================================================================
+        // 8. NAVIGASI FLASHCARD, FILTER & 3 KATEGORI STATUS
+        // =====================================================================
+        function updateChapterOptions() {
+            const selectedLevel = levelFilter.value;
+            const chapters = new Set();
+            kanjiData.forEach(item => {
+                const matchCat = (item.category || 'KANJI') === selectedCategory;
+                if (matchCat && (selectedLevel === 'ALL' || item.level === selectedLevel)) {
+                    chapters.add(item.bab);
+                }
+            });
+
+            chapterFilter.innerHTML = selectedCategory === 'BUNPOU'
+                ? '<option value="ALL">Semua Minggu / Hari</option>'
+                : '<option value="ALL">Semua Bab</option>';
+
+            [...chapters].sort((a, b) => {
+                const numsA = a.match(/\d+/g);
+                const numsB = b.match(/\d+/g);
+                if (numsA && numsB) {
+                    const wA = parseInt(numsA[0], 10) || 0;
+                    const wB = parseInt(numsB[0], 10) || 0;
+                    if (wA !== wB) return wA - wB;
+                    const dA = parseInt(numsA[1], 10) || 0;
+                    const dB = parseInt(numsB[1], 10) || 0;
+                    return dA - dB;
+                }
+                return a.localeCompare(b);
+            }).forEach(bab => {
+                const opt = document.createElement('option');
+                opt.value = bab;
+                opt.textContent = bab;
+                chapterFilter.appendChild(opt);
+            });
+        }
+
+        function updateStatsUI() {
+            const level = levelFilter.value;
+            const bab = chapterFilter.value;
+
+            const scoped = kanjiData.filter(item => {
+                const matchCat = (item.category || 'KANJI') === selectedCategory;
+                return matchCat && (level === 'ALL' || item.level === level) && (bab === 'ALL' || item.bab === bab);
+            });
+
+            let cHafalan = 0, cSelanjutnya = 0, cSusah = 0, cBelum = 0;
+            scoped.forEach(item => {
+                const st = getCardStatus(item.id);
+                if (st === 'HAFALAN') cHafalan++;
+                else if (st === 'SELANJUTNYA') cSelanjutnya++;
+                else if (st === 'SUSAH') cSusah++;
+                else cBelum++;
+            });
+
+            statHafalan.textContent = `${cHafalan} Hafalan`;
+            statSelanjutnya.textContent = `${cSelanjutnya} Selanjutnya`;
+            statSusah.textContent = `${cSusah} Susah`;
+            statBelum.textContent = `${cBelum} Belum`;
+            quizBadgeCount.textContent = Object.keys(statusMap).length;
+        }
+
+        function updateStatusButtons(activeStatus) {
+            const baseHafalan = 'py-2.5 px-2 bg-emerald-950/60 border-2 border-emerald-800/70 hover:bg-emerald-900/60 text-emerald-300 font-semibold rounded-xl transition flex items-center justify-center gap-1 text-xs sm:text-sm';
+            const baseSelanjutnya = 'py-2.5 px-2 bg-blue-950/60 border-2 border-blue-800/70 hover:bg-blue-900/60 text-blue-300 font-semibold rounded-xl transition flex items-center justify-center gap-1 text-xs sm:text-sm';
+            const baseSusah = 'py-2.5 px-2 bg-rose-950/60 border-2 border-rose-800/70 hover:bg-rose-900/60 text-rose-300 font-semibold rounded-xl transition flex items-center justify-center gap-1 text-xs sm:text-sm';
+
+            btnHafalan.className = activeStatus === 'HAFALAN'
+                ? 'py-2.5 px-2 bg-emerald-600 border-2 border-emerald-500 text-white font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-1 text-xs sm:text-sm'
+                : baseHafalan;
+
+            btnSelanjutnya.className = activeStatus === 'SELANJUTNYA'
+                ? 'py-2.5 px-2 bg-blue-600 border-2 border-blue-500 text-white font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-1 text-xs sm:text-sm'
+                : baseSelanjutnya;
+
+            btnSusah.className = activeStatus === 'SUSAH'
+                ? 'py-2.5 px-2 bg-rose-600 border-2 border-rose-500 text-white font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-1 text-xs sm:text-sm'
+                : baseSusah;
+        }
+
+        function applyFilters() {
+            if (selectedCategory === 'BUNPOU') {
+                renderBunpouBook();
+                return;
+            }
+
+            const level = levelFilter.value;
+            const bab = chapterFilter.value;
+            const stFilter = statusFilter.value;
+            const query = searchInput.value.trim().toLowerCase();
+
+            clearSearchBtn.classList.toggle('hidden', query.length === 0);
+
+            filteredCards = kanjiData.filter(item => {
+                const matchCat = (item.category || 'KANJI') === 'KANJI';
+                const matchLevel = level === 'ALL' || item.level === level;
+                const matchBab = bab === 'ALL' || item.bab === bab;
+                const cardSt = getCardStatus(item.id);
+                const matchStatus = stFilter === 'ALL' || cardSt === stFilter;
+                const matchQuery = !query ||
+                    item.kanji.toLowerCase().includes(query) ||
+                    item.word.toLowerCase().includes(query) ||
+                    item.reading.toLowerCase().includes(query) ||
+                    item.meaning.toLowerCase().includes(query) ||
+                    (item.english && item.english.toLowerCase().includes(query)) ||
+                    (item.example && item.example.toLowerCase().includes(query));
+
+                return matchCat && matchLevel && matchBab && matchStatus && matchQuery;
+            });
+
+            currentIndex = 0;
+            isFlipped = false;
+            cardInner.classList.remove('rotate-y-180');
+            renderCard();
+        }
+
+        function renderCard() {
+            updateStatsUI();
+            const total = filteredCards.length;
+
+            if (total === 0) {
+                cardBox.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                counterText.textContent = 'Kartu 0 dari 0';
+                progressBar.style.width = '0%';
+                updateStatusButtons('UNMARKED');
+                return;
+            }
+
+            cardBox.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            if (currentIndex >= total) currentIndex = total - 1;
+            if (currentIndex < 0) currentIndex = 0;
+
+            const card = filteredCards[currentIndex];
+            const st = getCardStatus(card.id);
+
+            frontBadge.textContent = `Kanji • ${card.level} • ${card.bab}`;
+            backBadge.textContent = `Kanji • ${card.level} • ${card.bab}`;
+            frontSubLabel.textContent = 'Kanji:';
+
+            if (card.isEdited || card.isCustom) {
+                const label = card.isCustom ? 'Baru' : 'Diedit';
+                frontEditedTag.textContent = label;
+                backEditedTag.textContent = label;
+                frontEditedTag.classList.remove('hidden');
+                backEditedTag.classList.remove('hidden');
+            } else {
+                frontEditedTag.classList.add('hidden');
+                backEditedTag.classList.add('hidden');
+            }
+
+            frontRootKanji.textContent = card.kanji;
+            frontWord.textContent = card.word;
+            backReading.textContent = card.reading;
+            backWord.textContent = card.word;
+            backMeaning.textContent = card.meaning;
+            backEnglish.textContent = card.english || '';
+
+            if (card.example) {
+                backExample.textContent = card.example;
+                backExample.classList.remove('hidden');
+            } else {
+                backExample.classList.add('hidden');
+            }
+
+            if (st === 'HAFALAN') {
+                frontStatusTag.textContent = '✓ Hafalan';
+                frontStatusTag.className = 'px-2.5 py-1 bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 text-xs font-bold rounded-md';
+                backStatusTag.textContent = '✓ Hafalan';
+                backStatusTag.className = 'px-2.5 py-1 bg-emerald-500/20 text-emerald-300 text-xs font-bold rounded-md';
+            } else if (st === 'SELANJUTNYA') {
+                frontStatusTag.textContent = '→ Selanjutnya';
+                frontStatusTag.className = 'px-2.5 py-1 bg-blue-950/80 text-blue-300 border border-blue-800/60 text-xs font-bold rounded-md';
+                backStatusTag.textContent = '→ Selanjutnya';
+                backStatusTag.className = 'px-2.5 py-1 bg-blue-500/20 text-blue-300 text-xs font-bold rounded-md';
+            } else if (st === 'SUSAH') {
+                frontStatusTag.textContent = '! Susah Dihafal';
+                frontStatusTag.className = 'px-2.5 py-1 bg-rose-950/80 text-rose-300 border border-rose-800/60 text-xs font-bold rounded-md';
+                backStatusTag.textContent = '! Susah Dihafal';
+                backStatusTag.className = 'px-2.5 py-1 bg-rose-500/20 text-rose-300 text-xs font-bold rounded-md';
+            } else {
+                frontStatusTag.className = 'hidden';
+                backStatusTag.className = 'hidden';
+            }
+
+            updateStatusButtons(st);
+            counterText.textContent = `Kartu ${currentIndex + 1} dari ${total}`;
+            progressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
+        }
+
+        function flipCard() {
+            if (filteredCards.length === 0) return;
+            isFlipped = !isFlipped;
+            cardInner.classList.toggle('rotate-y-180', isFlipped);
+            if (isFlipped && autoSpeakOnFlip) {
+                speakCurrentJp();
+            }
+        }
+
+        function nextCard() {
+            if (filteredCards.length === 0) return;
+            currentIndex = (currentIndex + 1) % filteredCards.length;
+            isFlipped = false;
+            cardInner.classList.remove('rotate-y-180');
+            renderCard();
+        }
+
+        function prevCard() {
+            if (filteredCards.length === 0) return;
+            currentIndex = (currentIndex - 1 + filteredCards.length) % filteredCards.length;
+            isFlipped = false;
+            cardInner.classList.remove('rotate-y-180');
+            renderCard();
+        }
+
+        function toggleStatus(targetStatus) {
+            if (filteredCards.length === 0) return;
+            const card = filteredCards[currentIndex];
+            if (statusMap[card.id] === targetStatus) {
+                delete statusMap[card.id];
+            } else {
+                statusMap[card.id] = targetStatus;
+            }
+            persistAllData();
+            renderCard();
+        }
+
+        cardBox.addEventListener('click', flipCard);
+        document.getElementById('nextBtn').addEventListener('click', nextCard);
+        document.getElementById('prevBtn').addEventListener('click', prevCard);
+        document.getElementById('shuffleBtn').addEventListener('click', () => {
+            for (let i = filteredCards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [filteredCards[i], filteredCards[j]] = [filteredCards[j], filteredCards[i]];
+            }
+            currentIndex = 0;
+            isFlipped = false;
+            cardInner.classList.remove('rotate-y-180');
+            renderCard();
+            statusBanner.textContent = 'Urutan kartu diacak.';
+        });
+
+        btnHafalan.addEventListener('click', () => toggleStatus('HAFALAN'));
+        btnSelanjutnya.addEventListener('click', () => toggleStatus('SELANJUTNYA'));
+        btnSusah.addEventListener('click', () => toggleStatus('SUSAH'));
+
+        levelFilter.addEventListener('change', () => {
+            updateChapterOptions();
+            if (selectedCategory === 'BUNPOU') {
+                bunpouPageIndex = 0;
+                renderBunpouBook();
+            } else if (currentMode === 'FLASHCARD') applyFilters();
+            else initQuiz();
+        });
+        chapterFilter.addEventListener('change', () => {
+            if (selectedCategory === 'BUNPOU') {
+                bunpouPageIndex = 0;
+                renderBunpouBook();
+            } else if (currentMode === 'FLASHCARD') applyFilters();
+            else initQuiz();
+        });
+        statusFilter.addEventListener('change', applyFilters);
+        searchInput.addEventListener('input', () => {
+            if (selectedCategory === 'BUNPOU') bunpouPageIndex = 0;
+            applyFilters();
+        });
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            if (selectedCategory === 'BUNPOU') bunpouPageIndex = 0;
+            applyFilters();
+            searchInput.focus();
+        });
+
+        // =====================================================================
+        // 9. MODE SOAL KETIKAN (TYPING QUIZ UNTUK KANJI)
+        // =====================================================================
+        const quizTypeSelect = document.getElementById('quizTypeSelect');
+        const quizScoreText = document.getElementById('quizScoreText');
+        const quizAnsweredText = document.getElementById('quizAnsweredText');
+        const quizCardBox = document.getElementById('quizCardBox');
+        const quizEmptyBox = document.getElementById('quizEmptyBox');
+        const quizSummaryBox = document.getElementById('quizSummaryBox');
+        const quizBadge = document.getElementById('quizBadge');
+        const quizCounter = document.getElementById('quizCounter');
+        const quizSubLabel = document.getElementById('quizSubLabel');
+        const quizRootKanji = document.getElementById('quizRootKanji');
+        const quizWord = document.getElementById('quizWord');
+        const quizForm = document.getElementById('quizForm');
+        const readingGroup = document.getElementById('readingGroup');
+        const meaningGroup = document.getElementById('meaningGroup');
+        const inputReading = document.getElementById('inputReading');
+        const inputMeaning = document.getElementById('inputMeaning');
+        const quizFeedback = document.getElementById('quizFeedback');
+        const submitAnswerBtn = document.getElementById('submitAnswerBtn');
+        const nextQuizBtn = document.getElementById('nextQuizBtn');
+
+        function switchMode(mode) {
+            currentMode = mode;
+            if (mode === 'FLASHCARD') {
+                tabFlashcard.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition';
+                tabQuiz.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center gap-1';
+                flashcardMeta.classList.remove('hidden');
+                flashcardView.classList.remove('hidden');
+                flashcardFooter.classList.remove('hidden');
+                statusFilterWrapper.classList.remove('hidden');
+                searchBarWrapper.classList.remove('hidden');
+                quizSourceWrapper.classList.add('hidden');
+                quizView.classList.add('hidden');
+                applyFilters();
+            } else {
+                tabQuiz.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition flex items-center gap-1';
+                tabFlashcard.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition';
+                flashcardMeta.classList.add('hidden');
+                flashcardView.classList.add('hidden');
+                flashcardFooter.classList.add('hidden');
+                statusFilterWrapper.classList.add('hidden');
+                searchBarWrapper.classList.add('hidden');
+                quizSourceWrapper.classList.remove('hidden');
+                quizView.classList.remove('hidden');
+                initQuiz();
+            }
+        }
+
+        tabFlashcard.addEventListener('click', () => switchMode('FLASHCARD'));
+        tabQuiz.addEventListener('click', () => switchMode('QUIZ'));
+        document.getElementById('backToFlashcardBtn').addEventListener('click', () => switchMode('FLASHCARD'));
+
+        function shuffleCopy(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function initQuiz(customList = null) {
+            const level = levelFilter.value;
+            const bab = chapterFilter.value;
+            const source = quizSourceFilter.value;
+
+            if (customList) {
+                quizDeck = shuffleCopy(customList);
+            } else {
+                const pool = kanjiData.filter(item => {
+                    const matchCat = (item.category || 'KANJI') === 'KANJI';
+                    const matchLevel = level === 'ALL' || item.level === level;
+                    const matchBab = bab === 'ALL' || item.bab === bab;
+                    const st = getCardStatus(item.id);
+                    const matchSource = source === 'ALL' ||
+                        (source === 'MARKED_ALL' && st !== 'UNMARKED') ||
+                        (st === source);
+                    return matchCat && matchLevel && matchBab && matchSource;
+                });
+                quizDeck = shuffleCopy(pool);
+            }
+
+            quizIndex = 0;
+            quizScore = 0;
+            quizAnswered = 0;
+            wrongCards = [];
+            quizScoreText.textContent = '0';
+            quizAnsweredText.textContent = '0';
+
+            if (quizDeck.length === 0) {
+                quizCardBox.classList.add('hidden');
+                quizSummaryBox.classList.add('hidden');
+                quizEmptyBox.classList.remove('hidden');
+                return;
+            }
+
+            quizEmptyBox.classList.add('hidden');
+            quizSummaryBox.classList.add('hidden');
+            quizCardBox.classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        function updateQuizInputsVisibility() {
+            const mode = quizTypeSelect.value;
+            readingGroup.classList.toggle('hidden', mode === 'MEANING');
+            meaningGroup.classList.toggle('hidden', mode === 'READING');
+        }
+
+        function renderQuizQuestion() {
+            if (quizIndex >= quizDeck.length) {
+                quizCardBox.classList.add('hidden');
+                quizSummaryBox.classList.remove('hidden');
+                document.getElementById('finalScoreText').textContent = `${quizScore} / ${quizDeck.length}`;
+
+                const wrongListBox = document.getElementById('wrongListBox');
+                const wrongListUl = document.getElementById('wrongListUl');
+                const retryWrongBtn = document.getElementById('retryWrongBtn');
+
+                if (wrongCards.length > 0) {
+                    wrongListBox.classList.remove('hidden');
+                    retryWrongBtn.classList.remove('hidden');
+                    wrongListUl.innerHTML = wrongCards.map(w => `
+                        <li class="border-b border-rose-800/50 pb-1">
+                            <span class="font-jp font-bold text-white">${w.word}</span>
+                            (<span class="font-jp text-rose-300">${w.reading}</span>) — ${w.meaning} / <span class="italic text-zinc-400">${w.english || ''}</span>
+                        </li>
+                    `).join('');
+                } else {
+                    wrongListBox.classList.add('hidden');
+                    retryWrongBtn.classList.add('hidden');
+                }
+                return;
+            }
+
+            const item = quizDeck[quizIndex];
+            isQuestionEvaluated = false;
+
+            quizBadge.textContent = `Kanji • ${item.level} • ${item.bab}`;
+            quizCounter.textContent = `Soal ${quizIndex + 1} dari ${quizDeck.length}`;
+            quizSubLabel.textContent = 'Kanji Utama:';
+            quizRootKanji.textContent = item.kanji;
+            quizWord.textContent = item.word;
+
+            inputReading.value = '';
+            inputMeaning.value = '';
+            inputReading.disabled = false;
+            inputMeaning.disabled = false;
+
+            quizFeedback.classList.add('hidden');
+            submitAnswerBtn.classList.remove('hidden');
+            nextQuizBtn.classList.add('hidden');
+            updateQuizInputsVisibility();
+
+            if (quizTypeSelect.value === 'MEANING') inputMeaning.focus();
+            else inputReading.focus();
+        }
+
+        function normalizeAnswer(str) {
+            return String(str || '')
+                .toLowerCase()
+                .replace(/\(.*?\)/g, '')
+                .replace(/[.,!?~']/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function isReadingCorrect(userVal, targetReading) {
+            const cleanUser = userVal.replace(/\s+/g, '').trim();
+            if (!cleanUser) return false;
+            const variants = targetReading.split('/').map(v => v.replace(/\s+/g, '').trim());
+            return variants.includes(cleanUser);
+        }
+
+        function isMeaningCorrect(userVal, item) {
+            const cleanUser = normalizeAnswer(userVal);
+            if (!cleanUser) return false;
+            const idList = item.meaning.split('/').map(s => normalizeAnswer(s)).filter(Boolean);
+            const enList = (item.english || '').split('/').map(s => normalizeAnswer(s)).filter(Boolean);
+            const allList = [...idList, ...enList];
+            return allList.some(ans => ans === cleanUser || (cleanUser.length >= 3 && ans.includes(cleanUser)));
+        }
+
+        quizForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (isQuestionEvaluated) {
+                quizIndex++;
+                renderQuizQuestion();
+                return;
+            }
+
+            const item = quizDeck[quizIndex];
+            const qType = quizTypeSelect.value;
+            const okRead = qType === 'MEANING' ? true : isReadingCorrect(inputReading.value, item.reading);
+            const okMean = qType === 'READING' ? true : isMeaningCorrect(inputMeaning.value, item);
+
+            const correct = okRead && okMean;
+            isQuestionEvaluated = true;
+            quizAnswered++;
+
+            inputReading.disabled = true;
+            inputMeaning.disabled = true;
+
+            quizFeedback.className = 'p-3.5 rounded-xl text-sm border';
+            if (correct) {
+                quizScore++;
+                quizFeedback.classList.add('bg-emerald-950/60', 'text-emerald-200', 'border-emerald-800/70');
+                quizFeedback.innerHTML = `
+                    <p class="font-bold text-emerald-400">✓ Benar!</p>
+                    <p class="mt-1">Cara baca: <span class="font-jp font-semibold text-white">${item.reading}</span> • Arti: <strong class="text-white">${item.meaning}</strong> (<span class="italic text-sky-300">${item.english || ''}</span>)</p>
+                `;
+            } else {
+                wrongCards.push(item);
+                quizFeedback.classList.add('bg-rose-950/60', 'text-rose-200', 'border-rose-800/70');
+                quizFeedback.innerHTML = `
+                    <p class="font-bold text-rose-400">✗ Kurang Tepat</p>
+                    <p class="mt-1">Jawaban benar:<br>
+                    • Cara baca: <span class="font-jp font-bold text-white">${item.reading}</span><br>
+                    • Indonesia: <strong class="text-white">${item.meaning}</strong><br>
+                    • English: <strong class="italic text-sky-300">${item.english || ''}</strong></p>
+                `;
+            }
+
+            quizScoreText.textContent = String(quizScore);
+            quizAnsweredText.textContent = String(quizAnswered);
+            submitAnswerBtn.classList.add('hidden');
+            nextQuizBtn.classList.remove('hidden');
+            nextQuizBtn.focus();
+        });
+
+        nextQuizBtn.addEventListener('click', () => {
+            quizIndex++;
+            renderQuizQuestion();
+        });
+
+        document.getElementById('restartQuizBtn').addEventListener('click', () => initQuiz());
+        document.getElementById('retryAllBtn').addEventListener('click', () => initQuiz());
+        document.getElementById('retryWrongBtn').addEventListener('click', () => initQuiz(wrongCards));
+        quizSourceFilter.addEventListener('change', () => initQuiz());
+        quizTypeSelect.addEventListener('change', () => {
+            updateQuizInputsVisibility();
+            if (!isQuestionEvaluated) {
+                if (quizTypeSelect.value === 'MEANING') inputMeaning.focus();
+                else inputReading.focus();
+            }
+        });
+
+        // =====================================================================
+        // 10. PINTASAN KEYBOARD GLOBAL
+        // =====================================================================
+        document.addEventListener('keydown', (e) => {
+            if (!editorModal.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeModal();
+                return;
+            }
+            if (document.activeElement === searchInput) return;
+
+            if (selectedCategory === 'BUNPOU') {
+                if (e.code === 'ArrowRight') nextBunpouPage();
+                else if (e.code === 'ArrowLeft') prevBunpouPage();
+                return;
+            }
+
+            if (selectedCategory !== 'KANJI' || currentMode !== 'FLASHCARD') return;
+
+            if (e.code === 'Space') {
+                e.preventDefault();
+                flipCard();
+            } else if (e.code === 'ArrowRight') {
+                nextCard();
+            } else if (e.code === 'ArrowLeft') {
+                prevCard();
+            } else if (e.key === '1') {
+                toggleStatus('HAFALAN');
+            } else if (e.key === '2') {
+                toggleStatus('SELANJUTNYA');
+            } else if (e.key === '3') {
+                toggleStatus('SUSAH');
+            } else if (e.key.toLowerCase() === 'j') {
+                speakCurrentJp();
+            } else if (e.key.toLowerCase() === 'k') {
+                speakCurrentEn();
+            } else if (e.key.toLowerCase() === 'e') {
+                if (filteredCards.length > 0) openModal(filteredCards[currentIndex]);
+            }
+        });
+
+        // =====================================================================
+        // 11. INISIALISASI AWAL
+        // =====================================================================
+        persistAllData('Tersimpan otomatis.');
+        updateChapterOptions();
+        applyFilters();
+        returnToStartMenu();
+    </script>
+</body>
+</html>
