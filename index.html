@@ -2638,7 +2638,7 @@
     ];
 
     const defaultKanjiData = rawKanjiRows.map((r, idx) => ({
-      id: "kanji-source-",
+      id: 'kanji-source-' + (idx + 1),
       level: r[0],
       bab: r[1],
       kanji: r[3],
@@ -3632,16 +3632,56 @@
       }
     ];
 
+    function getKanjiDataKey(item) {
+      return [item.level || '', item.word || item.kanji || '', item.reading || ''].join('\u0000');
+    }
+
+    function mergeKanjiData(savedKanjiList, savedKanjiStatus) {
+      const kanjiList = [...defaultKanjiData];
+      const kanjiStatus = {
+        ...(savedKanjiStatus && typeof savedKanjiStatus === 'object' ? savedKanjiStatus : {})
+      };
+      const defaultByKey = new Map();
+
+      defaultKanjiData.forEach((item) => {
+        const key = getKanjiDataKey(item);
+        if (!defaultByKey.has(key)) defaultByKey.set(key, item);
+      });
+
+      const knownIds = new Set(kanjiList.map((item) => item.id));
+      const knownKeys = new Set(defaultByKey.keys());
+      (Array.isArray(savedKanjiList) ? savedKanjiList : []).forEach((item) => {
+        if (!item || typeof item !== 'object' || typeof item.id !== 'string') return;
+
+        const key = getKanjiDataKey(item);
+        const defaultItem = defaultByKey.get(key);
+        if (defaultItem) {
+          if (kanjiStatus[item.id] && !kanjiStatus[defaultItem.id]) {
+            kanjiStatus[defaultItem.id] = kanjiStatus[item.id];
+          }
+          return;
+        }
+
+        if (knownIds.has(item.id) || knownKeys.has(key)) return;
+        kanjiList.push(item);
+        knownIds.add(item.id);
+        knownKeys.add(key);
+      });
+
+      return { kanjiList, kanjiStatus };
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          const kanjiData = mergeKanjiData(parsed.kanjiList, parsed.kanjiStatus);
           return {
             view: parsed.view || 'home',
             level: parsed.level || 'ALL',
-            kanjiList: Array.isArray(parsed.kanjiList) && parsed.kanjiList.length ? parsed.kanjiList : [...defaultKanjiData],
-            kanjiStatus: parsed.kanjiStatus || {},
+            kanjiList: kanjiData.kanjiList,
+            kanjiStatus: kanjiData.kanjiStatus,
             kanjiIndex: 0,
             kanjiMode: 'flashcard',
             quizScore: 0,
@@ -3781,6 +3821,7 @@
         const matchQuery =
           !query ||
           item.kanji.toLowerCase().includes(query) ||
+          (item.rootKanji && item.rootKanji.toLowerCase().includes(query)) ||
           item.word.toLowerCase().includes(query) ||
           item.reading.toLowerCase().includes(query) ||
           item.meaning.toLowerCase().includes(query);
@@ -3840,7 +3881,9 @@
       document.getElementById('kanjiCounter').textContent = `Kartu ${state.kanjiIndex + 1} dari ${list.length}`;
       document.getElementById('cardLevelBab').textContent = `${item.level} • ${item.bab}`;
       document.getElementById('cardKanjiMain').textContent = item.kanji;
-      document.getElementById('cardWordSub').textContent = item.word || item.kanji;
+      document.getElementById('cardWordSub').textContent = item.rootKanji
+        ? `Kanji inti: ${item.rootKanji}`
+        : item.word || item.kanji;
       document.getElementById('cardReading').textContent = item.reading;
       document.getElementById('cardMeaningId').textContent = item.meaning;
       document.getElementById('cardMeaningEn').textContent = item.english || '';
